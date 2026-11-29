@@ -10,10 +10,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nakajox Experience — Universal Will to Become | そうなろうとする万有意志</title>
-<meta name="description" content="Nakajox Experience（中城朋洋 /web制作・デザイン・動画 / electriclady inc.）—「そうなろうとする万有意志（Universal Will to Become）」をテーマに、身体・知覚・計算構造の境界を探る9つのインタラクティブ・アート実験室。代表作『64 FRAGMENTS』ほか収録。">
+<meta name="description" content="Nakajox Experience（中城朋洋 /web制作・デザイン・動画 / electriclady inc.）—「そうなろうとする万有意志（Universal Will to Become）」をテーマに、身体・知覚・計算構造の境界を探る10のインタラクティブ・アート実験室。代表作『64 FRAGMENTS』ほか収録。">
 <link rel="canonical" href="https://joelabo.xyz/">
 <meta property="og:title" content="Nakajox Experience — Universal Will to Become">
-<meta property="og:description" content="中城朋洋 /web制作・デザイン・動画 /そうなろうとする万有意志。身体・知覚・計算構造の境界を探る9つのインタラクティブ・アート実験標本。">
+<meta property="og:description" content="中城朋洋 /web制作・デザイン・動画 /そうなろうとする万有意志。身体・知覚・計算構造の境界を探る10のインタラクティブ・アート実験標本。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joelabo.xyz/">
 <meta property="og:image" content="https://joelabo.xyz/og.png">
@@ -1032,7 +1032,8 @@
     letter-spacing: 0.15em;
     color: var(--muted);
   }
-    .colophon-aside {
+
+  .colophon-aside {
     display: flex;
     align-items: center;
     gap: 20px;
@@ -1137,6 +1138,12 @@
     transition: color 0.25s, border-color 0.25s;
   }
 
+  .contact-mail-link:hover, .contact-mail-link:focus-visible {
+    color: var(--paper);
+    border-bottom-color: var(--wabi-rust);
+    outline: none;
+  }
+
   .footer-mail-btn {
     background: none;
     border: none;
@@ -1151,25 +1158,11 @@
     color: var(--fg);
   }
 
-
-  
-  .contact-mail-link:hover, .contact-mail-link:focus-visible {
-    color: var(--paper);
-    border-bottom-color: var(--wabi-rust);
-    outline: none;
-  }
-
   .studio-sub {
     font-family: var(--mono);
     font-size: 11px;
     letter-spacing: 0.12em;
     color: var(--muted);
-  }
-
-  .colophon-aside {
-    display: flex;
-    align-items: center;
-    margin-left: auto;
   }
 
   @media (max-width: 860px) {
@@ -1321,7 +1314,7 @@
   <section class="hero-void">
     <div class="hero-meta-top">
       <span>横浜 ／／ 観測と実験の記録</span>
-      <span>MONOGRAPH // 09 WORKS</span>
+      <span>MONOGRAPH // 10 WORKS</span>
     </div>
 
     <div class="hero-center-block">
@@ -1413,28 +1406,28 @@
     </div>
   </section>
 
-  <!-- STAGE 04: 二領域・九つの実験標本アーカイブ -->
+  <!-- STAGE 04: 二領域・十の実験標本アーカイブ -->
   <section class="archive-section" id="archive">
     <div class="zine-header">
       <div class="zine-header-left">
-        <span class="zine-kicker-bar">COMPLETE ARCHIVE // 09 EXPERIMENTS IN 02 DOMAINS</span>
-        <h2>二領域・九つの実験標本</h2>
+        <span class="zine-kicker-bar">COMPLETE ARCHIVE // 10 EXPERIMENTS IN 02 DOMAINS</span>
+        <h2>二領域・十の実験標本</h2>
       </div>
       <div class="zine-right-meta">
         <span class="zine-issue">標本目録</span>
-        <span class="zine-counter" id="cf-counter">標本 01 / 09</span>
+        <span class="zine-counter" id="cf-counter">標本 01 / 10</span>
       </div>
     </div>
 
     <div class="cat-filter-bar" role="tablist" aria-label="実験領域カテゴリ">
       <button type="button" class="cat-tab active" data-cat="ALL" role="tab" aria-selected="true">
-        全標本 [09] <span class="en-sub">ALL</span>
+        全標本 [10] <span class="en-sub">ALL</span>
       </button>
       <button type="button" class="cat-tab" data-cat="BODY" role="tab" aria-selected="false">
         壱・身体と知覚 [05] <span class="en-sub">BODY &amp; PERCEPTION</span>
       </button>
       <button type="button" class="cat-tab" data-cat="SYSTEM" role="tab" aria-selected="false">
-        弐・計算と構造 [04] <span class="en-sub">SYSTEM &amp; STRUCTURE</span>
+        弐・計算と構造 [05] <span class="en-sub">SYSTEM &amp; STRUCTURE</span>
       </button>
     </div>
 
@@ -1444,7 +1437,7 @@
 
     <div class="cf-controls">
       <button type="button" class="cf-btn" id="btn-prev" aria-label="前の作品">← 前頁</button>
-      <input type="range" min="0" max="8" value="0" class="cf-slider" id="cf-slider" aria-label="作品スライダー">
+      <input type="range" min="0" max="9" value="0" class="cf-slider" id="cf-slider" aria-label="作品スライダー">
       <button type="button" class="cf-btn" id="btn-next" aria-label="次の作品">次頁 →</button>
     </div>
 
@@ -1462,10 +1455,7 @@
     </div>
   </section>
 
-  
-
   <!-- STAGE 05: CONTEMPORARY JAPANESE COLOPHON (四、奥付) -->
-    <!-- STAGE 05: CONTEMPORARY JAPANESE COLOPHON (四、奥付) -->
   <section class="colophon-section" id="colophon">
     <div class="colophon-container">
       <div class="colophon-top">
@@ -1521,8 +1511,6 @@
             </button>
             <div class="studio-sub">CLICK TO LAUNCH MAILER // INQUIRIES &amp; COMMISSIONS / EXHIBITIONS</div>
           </div>
-
-          
         </div>
 
         <div class="colophon-aside">
@@ -1537,7 +1525,6 @@
       </div>
     </div>
   </section>
-
 </main>
 
 <footer>
@@ -1547,7 +1534,6 @@
     <a href="https://electriclady.xyz" target="_blank" rel="noopener">© electriclady inc. ↗</a>
   </div>
 </footer>
-
 
 <script>
 (() => {
@@ -1908,7 +1894,7 @@
   featuredObserver.observe(document.getElementById("featured"));
 
   // =========================================================
-  // 5. 二領域（壱・身体と知覚 [05] / 弐・計算と構造 [04]）全9標本
+  // 5. 二領域（壱・身体と知覚 [05] / 弐・計算と構造 [05]）全10標本
   // =========================================================
   const ALL_WORKS = [
     {
@@ -2152,6 +2138,67 @@
           ctx.fillStyle = "#e2dfd7";
           ctx.beginPath(); ctx.arc(x * w, y * h, 3, 0, Math.PI * 2); ctx.fill();
         });
+      }
+    },
+    {
+      id: "010", kanji: "拾", category: "SYSTEM",
+      catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
+      pair: "孤独 ↔ 回帰",
+      sticker: "HORIZON // c",
+      title: "RE. RISE",
+      desc: "宇宙は広すぎて、光でさえ隣の恒星に届くまで4.24年かかる。触れた場所に生まれた波紋は過去の誰かの光点と一瞬だけ共鳴して消えるが、地球は回り続け、ただ日は昇る。",
+      descEn: "Space is so vast that even light takes 4.24 years to reach the nearest star. Ripples resonate briefly with past traces before fading, yet the Earth keeps turning and the sun rises.",
+      url: "https://tnakajox.github.io/re-rised/",
+      tilt: 1.7,
+      render(ctx, w, h, t) {
+        const horizonY = Math.round(h * 0.58) + 0.5;
+        const sunX = w * 0.5 + Math.cos(t * 0.35) * (w * 0.24);
+        const sunY = horizonY - Math.sin(t * 0.35) * (h * 0.24);
+
+        const glow = ctx.createRadialGradient(sunX, horizonY, 0, sunX, horizonY, w * 0.45);
+        glow.addColorStop(0, "rgba(226, 223, 215, 0.14)");
+        glow.addColorStop(1, "rgba(5, 5, 5, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, horizonY);
+
+        if (sunY <= horizonY) {
+          ctx.fillStyle = "#e2dfd7";
+          ctx.beginPath();
+          ctx.arc(sunX, sunY, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.strokeStyle = "rgba(226, 223, 215, 0.35)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(sunX, sunY, 3.5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = "rgba(226, 223, 215, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(14, horizonY);
+        ctx.lineTo(w - 14, horizonY);
+        ctx.stroke();
+
+        const cycle = (t * 0.42) % 1;
+        const originX = w * 0.36;
+        const traceX = w * 0.64;
+        const r = cycle * (w * 0.42);
+        const alpha = Math.pow(1 - cycle, 1.8) * 0.7;
+
+        ctx.strokeStyle = `rgba(226, 223, 215, ${alpha})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(originX, horizonY, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const dist = Math.abs(traceX - originX);
+        const res = Math.max(0, 1 - Math.abs(r - dist) / 14);
+        ctx.fillStyle = `rgba(226, 223, 215, ${0.3 + res * 0.7})`;
+        ctx.beginPath();
+        ctx.arc(traceX, horizonY, 2 + res * 2.5, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
   ];
@@ -2563,7 +2610,8 @@
     resizeHeroWork();
     selectCard(activeIdx, false);
   });
-    // スパム対策：人間がクリックした時だけメールアドレスを結合してメーラー起動
+
+  // スパム対策：人間がクリックした時だけメールアドレスを結合してメーラー起動
   document.querySelectorAll(".js-contact-trigger").forEach((btn) => {
     const addr = `${btn.dataset.u}@${btn.dataset.d}`;
     const label = btn.querySelector(".js-mail-label");
@@ -2573,7 +2621,6 @@
       window.location.href = `mailto:${addr}`;
     });
   });
-
 })();
 </script>
 </body>
