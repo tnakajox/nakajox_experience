@@ -21,7 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23963e33'%3E中%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #050505;
@@ -37,7 +37,7 @@
     --line-strong: rgba(226, 223, 215, 0.36);
     --glitch-r: rgba(255, 36, 36, 0.85);
     --glitch-c: rgba(36, 240, 255, 0.85);
-    --display: 'Anton', sans-serif;
+    --display: 'Shippori Mincho', serif;
     --mincho: 'Shippori Mincho', serif;
     --mono: 'JetBrains Mono', monospace;
     --typewriter: var(--mono);
@@ -516,10 +516,11 @@
   }
 
   .featured-title {
-    font-family: var(--display);
-    font-size: clamp(42px, 5.5vw, 72px);
-    line-height: 0.92;
-    letter-spacing: 0.015em;
+    font-family: var(--mincho);
+    font-size: clamp(32px, 4.2vw, 54px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: 0.06em;
     color: var(--fg);
   }
 
@@ -694,7 +695,7 @@
     width: 300px;
     background: var(--paper);
     color: var(--ink);
-    padding: 0 0 16px;
+    padding: 0 0 18px;
     border: 1px solid #9e998c;
     box-shadow:
       0 18px 36px rgba(0, 0, 0, 0.9),
@@ -792,13 +793,13 @@
   }
 
   .mag-headline {
-    margin-top: 8px;
-    font-family: var(--display);
-    font-size: 26px;
-    letter-spacing: 0.015em;
-    line-height: 1.04;
+    margin-top: 10px;
+    font-family: var(--mincho);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    line-height: 1.25;
     color: var(--ink);
-    text-transform: uppercase;
     transition: color 0.25s ease;
   }
 
@@ -880,9 +881,10 @@
   }
 
   .ed-body .ed-title {
-    font-family: var(--display);
-    font-size: 30px;
-    letter-spacing: 0.02em;
+    font-family: var(--mincho);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     color: var(--fg);
   }
 
@@ -1424,10 +1426,10 @@
         全標本 [10] <span class="en-sub">ALL</span>
       </button>
       <button type="button" class="cat-tab" data-cat="BODY" role="tab" aria-selected="false">
-        壱・身体と知覚 [05] <span class="en-sub">BODY &amp; PERCEPTION</span>
+        壱・身体と知覚 [06] <span class="en-sub">BODY &amp; PERCEPTION</span>
       </button>
       <button type="button" class="cat-tab" data-cat="SYSTEM" role="tab" aria-selected="false">
-        弐・計算と構造 [05] <span class="en-sub">SYSTEM &amp; STRUCTURE</span>
+        弐・計算と構造 [04] <span class="en-sub">SYSTEM &amp; STRUCTURE</span>
       </button>
     </div>
 
@@ -1894,7 +1896,7 @@
   featuredObserver.observe(document.getElementById("featured"));
 
   // =========================================================
-  // 5. 二領域（壱・身体と知覚 [05] / 弐・計算と構造 [05]）全10標本
+  // 5. 二領域（壱・身体と知覚 [06] / 弐・計算と構造 [04]）全10標本
   // =========================================================
   const ALL_WORKS = [
     {
@@ -1928,221 +1930,6 @@
     {
       id: "002", kanji: "弐", category: "BODY",
       catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
-      pair: "現在 ↔ 軌跡",
-      sticker: "SLIT-SCAN",
-      title: "THE INVISIBLE LINE",
-      desc: "時間は形にできるのか？1本のスリットが現在を切り取り続け、過ぎ去った身体の動きを空間の彫刻へと変換する。",
-      descEn: "Can time be sculpted? A single optical slit slices the present moment, extruding human motion into spatial form.",
-      url: "https://tnakajox.github.io/the-invisible-line/",
-      tilt: 1.9,
-      render(ctx, w, h, t) {
-        for (let x = 12; x < w - 12; x += 4) {
-          const dist = Math.abs(x - w * 0.5);
-          const wave = Math.sin(x * 0.06 - t * 2.5) * (24 - dist * 0.12);
-          ctx.strokeStyle = dist < 4 ? "#c85a4d" : "rgba(226,223,215,0.35)";
-          ctx.lineWidth = dist < 4 ? 2 : 1;
-          ctx.beginPath();
-          ctx.moveTo(x, h * 0.2 + wave);
-          ctx.lineTo(x, h * 0.8 - wave);
-          ctx.stroke();
-        }
-      }
-    },
-    {
-      id: "003", kanji: "参", category: "BODY",
-      catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
-      pair: "無色 ↔ 色彩",
-      sticker: "CHROMA",
-      title: "STILLNESS IN COLOR",
-      desc: "動く身体の軌跡だけに遅れて色彩が宿り、ピタッと立ち止まれば銀塩のモノクロームへと凍りつく光学実験。",
-      descEn: "Color emerges only in the delayed wake of bodily motion, freezing back into silver-halide monochrome upon stillness.",
-      url: "https://tnakajox.github.io/STILLNESS-IN-COLOR/",
-      tilt: -2.0,
-      render(ctx, w, h, t) {
-        const bx = w * 0.5 + Math.sin(t * 2.1) * (w * 0.22);
-        const by = h * 0.5 + Math.cos(t * 1.4) * (h * 0.14);
-        const r = Math.min(w, h) * 0.18;
-        ctx.globalCompositeOperation = "screen";
-        ctx.fillStyle = "rgba(220, 60, 60, 0.7)";
-        ctx.beginPath(); ctx.arc(bx - 7, by, r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "rgba(60, 220, 140, 0.7)";
-        ctx.beginPath(); ctx.arc(bx, by - 4, r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "rgba(70, 140, 240, 0.7)";
-        ctx.beginPath(); ctx.arc(bx + 7, by + 3, r, 0, Math.PI * 2); ctx.fill();
-        ctx.globalCompositeOperation = "source-over";
-      }
-    },
-    {
-      id: "004", kanji: "肆", category: "BODY",
-      catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
-      pair: "音 ↔ 形",
-      sticker: "WAVEFORM",
-      title: "SHAPE OF WAVES",
-      desc: "目に見えない波動や音の振動に輪郭を与える。干渉し合う波紋が立ち上がり、空間に幾何学的な彫刻を編む。",
-      descEn: "Giving tangible form to invisible acoustic vibrations. Interfering ripples rise to weave geometric sculptures in space.",
-      url: "https://tnakajox.github.io/shapeofwaves/",
-      tilt: 1.6,
-      render(ctx, w, h, t) {
-        const rows = 9;
-        for (let r = 0; r < rows; r++) {
-          const yBase = h * (0.22 + (r / (rows - 1)) * 0.56);
-          ctx.beginPath();
-          for (let x = 18; x <= w - 18; x += 4) {
-            const normX = (x - w * 0.5) / (w * 0.42);
-            const env = Math.exp(-normX * normX * 2.2);
-            const y = yBase + Math.sin(x * 0.08 + t * 2.6 + r * 0.7) * 18 * env;
-            if (x === 18) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.strokeStyle = r === 4 ? "#c85a4d" : `rgba(226,223,215,${0.25 + (r % 2) * 0.35})`;
-          ctx.lineWidth = r === 4 ? 1.8 : 1.1;
-          ctx.stroke();
-        }
-      }
-    },
-    {
-      id: "005", kanji: "伍", category: "BODY",
-      catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
-      pair: "見る ↔ 見られる",
-      sticker: "GAZE",
-      title: "THE WATCHED",
-      desc: "見ることは、見られることでもある。無数の視線が鑑賞者の存在を捕捉・追跡し、観測者と被写体の立場を反転させる。",
-      descEn: "To look is also to be seen. A field of gazes locks onto and tracks your presence, inverting observer and observed.",
-      url: "https://tnakajox.github.io/the-watched/",
-      tilt: -1.9,
-      render(ctx, w, h, t) {
-        const cx = w * 0.5, cy = h * 0.5;
-        const rx = w * 0.32, ry = h * 0.17;
-        ctx.strokeStyle = "rgba(226,223,215,0.65)";
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.moveTo(cx - rx, cy);
-        ctx.quadraticCurveTo(cx, cy - ry * 1.4, cx + rx, cy);
-        ctx.quadraticCurveTo(cx, cy + ry * 1.4, cx - rx, cy);
-        ctx.stroke();
-        const lookX = Math.cos(t * 1.6) * 16;
-        const lookY = Math.sin(t * 1.1) * 7;
-        ctx.strokeStyle = "#c85a4d";
-        ctx.beginPath(); ctx.arc(cx + lookX, cy + lookY, 15, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = "#e2dfd7";
-        ctx.beginPath(); ctx.arc(cx + lookX, cy + lookY, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "rgba(200,90,77,0.35)";
-        ctx.beginPath();
-        ctx.moveTo(cx + lookX - 24, cy + lookY); ctx.lineTo(cx + lookX + 24, cy + lookY);
-        ctx.moveTo(cx + lookX, cy + lookY - 24); ctx.lineTo(cx + lookX, cy + lookY + 24);
-        ctx.stroke();
-      }
-    },
-    {
-      id: "006", kanji: "陸", category: "SYSTEM",
-      catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
-      pair: "完成 ↔ 未完成",
-      sticker: "CRITIQUE",
-      title: "しかし (HOWEVER)",
-      desc: "批評と改稿を無限に繰り返すシステムに対し、最後に「完成」の停止ボタンを押すのはAIではなく人間である。",
-      descEn: "Against a machine trapped in infinite self-critique and revision, only a human can press stop and declare completion.",
-      url: "https://tnakajox.github.io/however/",
-      tilt: 2.2,
-      render(ctx, w, h, t) {
-        const layers = 6;
-        for (let i = 0; i < layers; i++) {
-          const off = ((t * 14 + i * 12) % 48);
-          const alpha = Math.max(0.1, 1 - off / 48);
-          ctx.strokeStyle = i === 0 ? "#c85a4d" : `rgba(226,223,215,${alpha * 0.6})`;
-          ctx.lineWidth = 1.2;
-          ctx.strokeRect(w * 0.24 + off * 0.45, h * 0.22 + off * 0.35, w * 0.42, h * 0.42);
-        }
-      }
-    },
-    {
-      id: "007", kanji: "漆", category: "SYSTEM",
-      catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
-      pair: "空 ↔ 大地",
-      sticker: "LIVE API",
-      title: "WHERE IS THE CLOUD?",
-      desc: "クラウドは空の上にはない。世界のデータセンターの物理座標と公開ステータスAPIをリアルタイム観測する。",
-      descEn: "The cloud is not in the sky. Real-time observation of physical data center coordinates and live status APIs across the globe.",
-      url: "https://tnakajox.github.io/where-is-the-cloud/",
-      tilt: -1.7,
-      render(ctx, w, h, t) {
-        const cx = w * 0.5, cy = h * 0.5, r = Math.min(w, h) * 0.35;
-        ctx.strokeStyle = "rgba(226,223,215,0.28)";
-        ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-        for (let i = -2; i <= 2; i++) {
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, r, r * Math.abs(Math.cos(i * 0.45 + t * 0.3)), 0, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        const nodes = [[-0.4, -0.2], [0.5, -0.3], [0.2, 0.35], [-0.25, 0.25], [0.65, 0.1]];
-        nodes.forEach(([nx, ny], idx) => {
-          const px = cx + nx * r, py = cy + ny * r;
-          const pulse = (Math.sin(t * 3 + idx) + 1) * 0.5;
-          ctx.fillStyle = idx === 1 ? "#c85a4d" : "#e2dfd7";
-          ctx.beginPath(); ctx.arc(px, py, 2.5 + pulse * 1.5, 0, Math.PI * 2); ctx.fill();
-        });
-      }
-    },
-    {
-      id: "008", kanji: "捌", category: "SYSTEM",
-      catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
-      pair: "遠い ↔ 頭上",
-      sticker: "ORBIT // SGP4",
-      title: "ABOVE US",
-      desc: "公開軌道要素（TLE）から頭上を通過する不可視の人工衛星群をブラウザ内で推算し、現在地との接続線を可視化する。",
-      descEn: "Browser-based SGP4 orbital propagation tracking invisible satellites passing overhead from live TLE datasets.",
-      url: "https://tnakajox.github.io/above-us/",
-      tilt: 1.8,
-      render(ctx, w, h, t) {
-        const cx = w * 0.5, cy = h * 0.5, r = Math.min(w, h) * 0.38;
-        ctx.strokeStyle = "rgba(226,223,215,0.22)";
-        ctx.lineWidth = 1;
-        [0.45, 0.75, 1.0].forEach(s => {
-          ctx.beginPath(); ctx.arc(cx, cy, r * s, 0, Math.PI * 2); ctx.stroke();
-        });
-        const ang = t * 1.2;
-        ctx.strokeStyle = "rgba(200,90,77,0.65)";
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r); ctx.stroke();
-        for (let k = 0; k < 4; k++) {
-          const sa = t * (0.5 + k * 0.2) + k * 1.6;
-          const sr = r * (0.35 + k * 0.18);
-          const sx = cx + Math.cos(sa) * sr, sy = cy + Math.sin(sa) * sr;
-          ctx.fillStyle = "#e2dfd7";
-          ctx.fillRect(sx - 2, sy - 2, 4, 4);
-        }
-      }
-    },
-    {
-      id: "009", kanji: "玖", category: "SYSTEM",
-      catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
-      pair: "遠回り ↔ 近道",
-      sticker: "ANNEALING",
-      title: "DETOUR TO SHORTCUT",
-      desc: "遠回りは近道を探せるのか？焼きなまし法が局所解を抜け出し最適経路を見つける過程を計器化する。",
-      descEn: "Can a detour find a shortcut? Instrumenting simulated annealing as it escapes local minima to solve optimal routes.",
-      url: "https://tnakajox.github.io/DETOURTOTHE-SHORTEST/",
-      tilt: -2.0,
-      render(ctx, w, h, t) {
-        const pts = [[0.2,0.25],[0.45,0.18],[0.78,0.28],[0.82,0.68],[0.55,0.82],[0.24,0.72],[0.5,0.48]];
-        const swap = Math.sin(t * 1.8) > 0;
-        const order = swap ? [0,1,2,3,4,5,6] : [0,6,1,2,4,3,5];
-        ctx.strokeStyle = swap ? "#e2dfd7" : "rgba(200,90,77,0.75)";
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        order.forEach((idx, i) => {
-          const px = pts[idx][0] * w, py = pts[idx][1] * h;
-          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        });
-        ctx.closePath(); ctx.stroke();
-        pts.forEach(([x, y]) => {
-          ctx.fillStyle = "#e2dfd7";
-          ctx.beginPath(); ctx.arc(x * w, y * h, 3, 0, Math.PI * 2); ctx.fill();
-        });
-      }
-    },
-    {
-      id: "010", kanji: "拾", category: "SYSTEM",
-      catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
       pair: "孤独 ↔ 回帰",
       sticker: "HORIZON // c",
       title: "RE. RISE",
@@ -2199,6 +1986,221 @@
         ctx.beginPath();
         ctx.arc(traceX, horizonY, 2 + res * 2.5, 0, Math.PI * 2);
         ctx.fill();
+      }
+    },
+    {
+      id: "003", kanji: "参", category: "BODY",
+      catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
+      pair: "現在 ↔ 軌跡",
+      sticker: "SLIT-SCAN",
+      title: "THE INVISIBLE LINE",
+      desc: "時間は形にできるのか？1本のスリットが現在を切り取り続け、過ぎ去った身体の動きを空間の彫刻へと変換する。",
+      descEn: "Can time be sculpted? A single optical slit slices the present moment, extruding human motion into spatial form.",
+      url: "https://tnakajox.github.io/the-invisible-line/",
+      tilt: -1.9,
+      render(ctx, w, h, t) {
+        for (let x = 12; x < w - 12; x += 4) {
+          const dist = Math.abs(x - w * 0.5);
+          const wave = Math.sin(x * 0.06 - t * 2.5) * (24 - dist * 0.12);
+          ctx.strokeStyle = dist < 4 ? "#c85a4d" : "rgba(226,223,215,0.35)";
+          ctx.lineWidth = dist < 4 ? 2 : 1;
+          ctx.beginPath();
+          ctx.moveTo(x, h * 0.2 + wave);
+          ctx.lineTo(x, h * 0.8 - wave);
+          ctx.stroke();
+        }
+      }
+    },
+    {
+      id: "004", kanji: "肆", category: "BODY",
+      catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
+      pair: "無色 ↔ 色彩",
+      sticker: "CHROMA",
+      title: "STILLNESS IN COLOR",
+      desc: "動く身体の軌跡だけに遅れて色彩が宿り、ピタッと立ち止まれば銀塩のモノクロームへと凍りつく光学実験。",
+      descEn: "Color emerges only in the delayed wake of bodily motion, freezing back into silver-halide monochrome upon stillness.",
+      url: "https://tnakajox.github.io/STILLNESS-IN-COLOR/",
+      tilt: 2.0,
+      render(ctx, w, h, t) {
+        const bx = w * 0.5 + Math.sin(t * 2.1) * (w * 0.22);
+        const by = h * 0.5 + Math.cos(t * 1.4) * (h * 0.14);
+        const r = Math.min(w, h) * 0.18;
+        ctx.globalCompositeOperation = "screen";
+        ctx.fillStyle = "rgba(220, 60, 60, 0.7)";
+        ctx.beginPath(); ctx.arc(bx - 7, by, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(60, 220, 140, 0.7)";
+        ctx.beginPath(); ctx.arc(bx, by - 4, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(70, 140, 240, 0.7)";
+        ctx.beginPath(); ctx.arc(bx + 7, by + 3, r, 0, Math.PI * 2); ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+      }
+    },
+    {
+      id: "005", kanji: "伍", category: "BODY",
+      catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
+      pair: "音 ↔ 形",
+      sticker: "WAVEFORM",
+      title: "SHAPE OF WAVES",
+      desc: "目に見えない波動や音の振動に輪郭を与える。干渉し合う波紋が立ち上がり、空間に幾何学的な彫刻を編む。",
+      descEn: "Giving tangible form to invisible acoustic vibrations. Interfering ripples rise to weave geometric sculptures in space.",
+      url: "https://tnakajox.github.io/shapeofwaves/",
+      tilt: -1.6,
+      render(ctx, w, h, t) {
+        const rows = 9;
+        for (let r = 0; r < rows; r++) {
+          const yBase = h * (0.22 + (r / (rows - 1)) * 0.56);
+          ctx.beginPath();
+          for (let x = 18; x <= w - 18; x += 4) {
+            const normX = (x - w * 0.5) / (w * 0.42);
+            const env = Math.exp(-normX * normX * 2.2);
+            const y = yBase + Math.sin(x * 0.08 + t * 2.6 + r * 0.7) * 18 * env;
+            if (x === 18) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = r === 4 ? "#c85a4d" : `rgba(226,223,215,${0.25 + (r % 2) * 0.35})`;
+          ctx.lineWidth = r === 4 ? 1.8 : 1.1;
+          ctx.stroke();
+        }
+      }
+    },
+    {
+      id: "006", kanji: "陸", category: "BODY",
+      catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
+      pair: "見る ↔ 見られる",
+      sticker: "GAZE",
+      title: "THE WATCHED",
+      desc: "見ることは、見られることでもある。無数の視線が鑑賞者の存在を捕捉・追跡し、観測者と被写体の立場を反転させる。",
+      descEn: "To look is also to be seen. A field of gazes locks onto and tracks your presence, inverting observer and observed.",
+      url: "https://tnakajox.github.io/the-watched/",
+      tilt: 1.9,
+      render(ctx, w, h, t) {
+        const cx = w * 0.5, cy = h * 0.5;
+        const rx = w * 0.32, ry = h * 0.17;
+        ctx.strokeStyle = "rgba(226,223,215,0.65)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(cx - rx, cy);
+        ctx.quadraticCurveTo(cx, cy - ry * 1.4, cx + rx, cy);
+        ctx.quadraticCurveTo(cx, cy + ry * 1.4, cx - rx, cy);
+        ctx.stroke();
+        const lookX = Math.cos(t * 1.6) * 16;
+        const lookY = Math.sin(t * 1.1) * 7;
+        ctx.strokeStyle = "#c85a4d";
+        ctx.beginPath(); ctx.arc(cx + lookX, cy + lookY, 15, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#e2dfd7";
+        ctx.beginPath(); ctx.arc(cx + lookX, cy + lookY, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(200,90,77,0.35)";
+        ctx.beginPath();
+        ctx.moveTo(cx + lookX - 24, cy + lookY); ctx.lineTo(cx + lookX + 24, cy + lookY);
+        ctx.moveTo(cx + lookX, cy + lookY - 24); ctx.lineTo(cx + lookX, cy + lookY + 24);
+        ctx.stroke();
+      }
+    },
+    {
+      id: "007", kanji: "漆", category: "SYSTEM",
+      catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
+      pair: "完成 ↔ 未完成",
+      sticker: "CRITIQUE",
+      title: "しかし (HOWEVER)",
+      desc: "批評と改稿を無限に繰り返すシステムに対し、最後に「完成」の停止ボタンを押すのはAIではなく人間である。",
+      descEn: "Against a machine trapped in infinite self-critique and revision, only a human can press stop and declare completion.",
+      url: "https://tnakajox.github.io/however/",
+      tilt: -2.1,
+      render(ctx, w, h, t) {
+        const layers = 6;
+        for (let i = 0; i < layers; i++) {
+          const off = ((t * 14 + i * 12) % 48);
+          const alpha = Math.max(0.1, 1 - off / 48);
+          ctx.strokeStyle = i === 0 ? "#c85a4d" : `rgba(226,223,215,${alpha * 0.6})`;
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(w * 0.24 + off * 0.45, h * 0.22 + off * 0.35, w * 0.42, h * 0.42);
+        }
+      }
+    },
+    {
+      id: "008", kanji: "捌", category: "SYSTEM",
+      catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
+      pair: "空 ↔ 大地",
+      sticker: "LIVE API",
+      title: "WHERE IS THE CLOUD?",
+      desc: "クラウドは空の上にはない。世界のデータセンターの物理座標と公開ステータスAPIをリアルタイム観測する。",
+      descEn: "The cloud is not in the sky. Real-time observation of physical data center coordinates and live status APIs across the globe.",
+      url: "https://tnakajox.github.io/where-is-the-cloud/",
+      tilt: 1.7,
+      render(ctx, w, h, t) {
+        const cx = w * 0.5, cy = h * 0.5, r = Math.min(w, h) * 0.35;
+        ctx.strokeStyle = "rgba(226,223,215,0.28)";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+        for (let i = -2; i <= 2; i++) {
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, r, r * Math.abs(Math.cos(i * 0.45 + t * 0.3)), 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        const nodes = [[-0.4, -0.2], [0.5, -0.3], [0.2, 0.35], [-0.25, 0.25], [0.65, 0.1]];
+        nodes.forEach(([nx, ny], idx) => {
+          const px = cx + nx * r, py = cy + ny * r;
+          const pulse = (Math.sin(t * 3 + idx) + 1) * 0.5;
+          ctx.fillStyle = idx === 1 ? "#c85a4d" : "#e2dfd7";
+          ctx.beginPath(); ctx.arc(px, py, 2.5 + pulse * 1.5, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+    },
+    {
+      id: "009", kanji: "玖", category: "SYSTEM",
+      catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
+      pair: "遠い ↔ 頭上",
+      sticker: "ORBIT // SGP4",
+      title: "ABOVE US",
+      desc: "公開軌道要素（TLE）から頭上を通過する不可視の人工衛星群をブラウザ内で推算し、現在地との接続線を可視化する。",
+      descEn: "Browser-based SGP4 orbital propagation tracking invisible satellites passing overhead from live TLE datasets.",
+      url: "https://tnakajox.github.io/above-us/",
+      tilt: -1.8,
+      render(ctx, w, h, t) {
+        const cx = w * 0.5, cy = h * 0.5, r = Math.min(w, h) * 0.38;
+        ctx.strokeStyle = "rgba(226,223,215,0.22)";
+        ctx.lineWidth = 1;
+        [0.45, 0.75, 1.0].forEach(s => {
+          ctx.beginPath(); ctx.arc(cx, cy, r * s, 0, Math.PI * 2); ctx.stroke();
+        });
+        const ang = t * 1.2;
+        ctx.strokeStyle = "rgba(200,90,77,0.65)";
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r); ctx.stroke();
+        for (let k = 0; k < 4; k++) {
+          const sa = t * (0.5 + k * 0.2) + k * 1.6;
+          const sr = r * (0.35 + k * 0.18);
+          const sx = cx + Math.cos(sa) * sr, sy = cy + Math.sin(sa) * sr;
+          ctx.fillStyle = "#e2dfd7";
+          ctx.fillRect(sx - 2, sy - 2, 4, 4);
+        }
+      }
+    },
+    {
+      id: "010", kanji: "拾", category: "SYSTEM",
+      catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
+      pair: "遠回り ↔ 近道",
+      sticker: "ANNEALING",
+      title: "DETOUR TO SHORTCUT",
+      desc: "遠回りは近道を探せるのか？焼きなまし法が局所解を抜け出し最適経路を見つける過程を計器化する。",
+      descEn: "Can a detour find a shortcut? Instrumenting simulated annealing as it escapes local minima to solve optimal routes.",
+      url: "https://tnakajox.github.io/DETOURTOTHE-SHORTEST/",
+      tilt: 2.0,
+      render(ctx, w, h, t) {
+        const pts = [[0.2,0.25],[0.45,0.18],[0.78,0.28],[0.82,0.68],[0.55,0.82],[0.24,0.72],[0.5,0.48]];
+        const swap = Math.sin(t * 1.8) > 0;
+        const order = swap ? [0,1,2,3,4,5,6] : [0,6,1,2,4,3,5];
+        ctx.strokeStyle = swap ? "#e2dfd7" : "rgba(200,90,77,0.75)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        order.forEach((idx, i) => {
+          const px = pts[idx][0] * w, py = pts[idx][1] * h;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.closePath(); ctx.stroke();
+        pts.forEach(([x, y]) => {
+          ctx.fillStyle = "#e2dfd7";
+          ctx.beginPath(); ctx.arc(x * w, y * h, 3, 0, Math.PI * 2); ctx.fill();
+        });
       }
     }
   ];
