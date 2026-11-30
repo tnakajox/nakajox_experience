@@ -2011,7 +2011,7 @@
         ctx.fill();
       }
     },
-    {
+   {
       id: "004", kanji: "肆", category: "BODY",
       catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
       pair: "風 ↔ 砂丘",
@@ -2022,30 +2022,81 @@
       url: "https://tnakajox.github.io/Sand-dune/",
       tilt: -1.6,
       render(ctx, w, h, t) {
-        const layers = 8;
-        for (let l = 0; l < layers; l++) {
-          const prog = l / (layers - 1);
-          const baseY = h * (0.34 + prog * 0.48);
-          const amp = (1 - prog * 0.35) * 24;
-          ctx.beginPath();
-          ctx.moveTo(12, h - 12);
-          for (let x = 12; x <= w - 12; x += 4) {
-            const nx = (x - 12) / (w - 24);
-            const crest = Math.sin(nx * Math.PI * 1.45 + t * 0.55 + l * 0.65) * amp;
-            const ripple = Math.sin(x * 0.14 - t * 1.6 + l * 1.2) * (2.2 * (1 - prog * 0.5));
-            ctx.lineTo(x, baseY - crest + ripple);
-          }
-          ctx.lineTo(w - 12, h - 12);
-          ctx.closePath();
+        const duneY = (x) => {
+          const nx = x / w;
+          const peak1 = Math.exp(-Math.pow((nx - 0.56) / 0.25, 2)) * (h * 0.28);
+          const peak2 = Math.exp(-Math.pow((nx - 0.30) / 0.20, 2)) * (h * 0.14);
+          return h * 0.86 - peak1 - peak2 + Math.sin(nx * 12 + t * 0.5) * 1.2;
+        };
 
-          const shade = Math.round(16 + prog * 28);
-          ctx.fillStyle = `rgba(${shade + 4}, ${shade + 2}, ${shade}, 0.88)`;
-          ctx.fill();
-
-          ctx.strokeStyle = l === 2 ? "#c85a4d" : `rgba(226, 223, 215, ${0.18 + prog * 0.42})`;
-          ctx.lineWidth = l === 2 ? 1.5 : 1;
-          ctx.stroke();
+        // 1. 奥の砂丘シルエット
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 4) {
+          const nx = x / w;
+          const y = h * 0.86 - Math.exp(-Math.pow((nx - 0.30) / 0.22, 2)) * (h * 0.17);
+          ctx.lineTo(x, y);
         }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(226, 223, 215, 0.08)";
+        ctx.fill();
+
+        // 2. 上空からサラサラと舞い降りる無数の砂粒
+        const count = 170;
+        for (let i = 0; i < count; i++) {
+          const seed1 = Math.sin(i * 12.9898) * 43758.5453;
+          const r1 = seed1 - Math.floor(seed1);
+          const seed2 = Math.sin(i * 78.233) * 43758.5453;
+          const r2 = seed2 - Math.floor(seed2);
+
+          // 中央〜やや右寄りにゆるやかに集まりながら落下
+          const spread = ((r1 + r2) * 0.5 - 0.5) * 0.88;
+          const baseX = w * (0.53 + spread);
+          const sway = Math.sin(t * (1.1 + r1) + i) * (5 + r2 * 7);
+          const x = baseX + sway;
+
+          const surface = duneY(x);
+          const speed = 0.22 + r2 * 0.34;
+          const prog = (t * speed + r1 * 10) % 1;
+          const y = 8 + prog * (surface - 8);
+
+          // 砂丘に着地する直前でふわっと溶けるフェード
+          const fade = prog < 0.12 ? prog / 0.12 : prog > 0.86 ? (1 - prog) / 0.14 : 1;
+          const alpha = (0.25 + r1 * 0.65) * fade;
+          const size = r2 > 0.78 ? 1.6 : 1.05;
+
+          ctx.fillStyle = (i % 29 === 0)
+            ? `rgba(200, 90, 77, ${alpha * 0.9})`
+            : `rgba(226, 223, 215, ${alpha})`;
+          ctx.fillRect(x, y, size, size);
+        }
+
+        // 3. 降り積もった手前の砂丘（グラデーション＋繊細な稜線）
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 3) {
+          ctx.lineTo(x, duneY(x));
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, h * 0.48, 0, h);
+        grad.addColorStop(0, "rgba(226, 223, 215, 0.24)");
+        grad.addColorStop(0.55, "rgba(226, 223, 215, 0.06)");
+        grad.addColorStop(1, "rgba(5, 5, 5, 0.95)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 3) {
+          const y = duneY(x);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = "rgba(226, 223, 215, 0.42)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
       }
     },
     {
