@@ -10,10 +10,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nakajox Experience — Universal Will to Become | そうなろうとする万有意志</title>
-<meta name="description" content="Nakajox Experience（中城朋洋 /web制作・デザイン・動画 / electriclady inc.）—「そうなろうとする万有意志（Universal Will to Become）」をテーマに、身体・知覚・計算構造の境界を探る10のインタラクティブ・アート実験室。代表作『64 FRAGMENTS』ほか収録。">
+<meta name="description" content="Nakajox Experience（中城朋洋 /web制作・デザイン・動画 / electriclady inc.）—「そうなろうとする万有意志（Universal Will to Become）」をテーマに、身体・知覚・計算構造の境界を探る11のインタラクティブ・アート実験室。代表作『64 FRAGMENTS』ほか収録。">
 <link rel="canonical" href="https://joelabo.xyz/">
 <meta property="og:title" content="Nakajox Experience — Universal Will to Become">
-<meta property="og:description" content="中城朋洋 /web制作・デザイン・動画 /そうなろうとする万有意志。身体・知覚・計算構造の境界を探る10のインタラクティブ・アート実験標本。">
+<meta property="og:description" content="中城朋洋 /web制作・デザイン・動画 /そうなろうとする万有意志。身体・知覚・計算構造の境界を探る11のインタラクティブ・アート実験標本。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joelabo.xyz/">
 <meta property="og:image" content="https://joelabo.xyz/og.png">
@@ -1316,7 +1316,7 @@
   <section class="hero-void">
     <div class="hero-meta-top">
       <span>横浜 ／／ 観測と実験の記録</span>
-      <span>MONOGRAPH // 10 WORKS</span>
+      <span>MONOGRAPH // 11 WORKS</span>
     </div>
 
     <div class="hero-center-block">
@@ -1408,25 +1408,25 @@
     </div>
   </section>
 
-  <!-- STAGE 04: 二領域・十の実験標本アーカイブ -->
+  <!-- STAGE 04: 二領域・十一の実験標本アーカイブ -->
   <section class="archive-section" id="archive">
     <div class="zine-header">
       <div class="zine-header-left">
-        <span class="zine-kicker-bar">COMPLETE ARCHIVE // 10 EXPERIMENTS IN 02 DOMAINS</span>
-        <h2>二領域・十の実験標本</h2>
+        <span class="zine-kicker-bar">COMPLETE ARCHIVE // 11 EXPERIMENTS IN 02 DOMAINS</span>
+        <h2>二領域・十一の実験標本</h2>
       </div>
       <div class="zine-right-meta">
         <span class="zine-issue">標本目録</span>
-        <span class="zine-counter" id="cf-counter">標本 01 / 10</span>
+        <span class="zine-counter" id="cf-counter">標本 01 / 11</span>
       </div>
     </div>
 
     <div class="cat-filter-bar" role="tablist" aria-label="実験領域カテゴリ">
       <button type="button" class="cat-tab active" data-cat="ALL" role="tab" aria-selected="true">
-        全標本 [10] <span class="en-sub">ALL</span>
+        全標本 [11] <span class="en-sub">ALL</span>
       </button>
       <button type="button" class="cat-tab" data-cat="BODY" role="tab" aria-selected="false">
-        壱・身体と知覚 [06] <span class="en-sub">BODY &amp; PERCEPTION</span>
+        壱・身体と知覚 [07] <span class="en-sub">BODY &amp; PERCEPTION</span>
       </button>
       <button type="button" class="cat-tab" data-cat="SYSTEM" role="tab" aria-selected="false">
         弐・計算と構造 [04] <span class="en-sub">SYSTEM &amp; STRUCTURE</span>
@@ -1439,7 +1439,7 @@
 
     <div class="cf-controls">
       <button type="button" class="cf-btn" id="btn-prev" aria-label="前の作品">← 前頁</button>
-      <input type="range" min="0" max="9" value="0" class="cf-slider" id="cf-slider" aria-label="作品スライダー">
+      <input type="range" min="0" max="10" value="0" class="cf-slider" id="cf-slider" aria-label="作品スライダー">
       <button type="button" class="cf-btn" id="btn-next" aria-label="次の作品">次頁 →</button>
     </div>
 
@@ -1896,7 +1896,7 @@
   featuredObserver.observe(document.getElementById("featured"));
 
   // =========================================================
-  // 5. 二領域（壱・身体と知覚 [06] / 弐・計算と構造 [04]）全10標本
+  // 5. 二領域（壱・身体と知覚 [07] / 弐・計算と構造 [04]）全11標本
   // =========================================================
   const ALL_WORKS = [
     {
@@ -1929,6 +1929,29 @@
     },
     {
       id: "002", kanji: "弐", category: "BODY",
+      catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
+      pair: "現在 ↔ 軌跡",
+      sticker: "SLIT-SCAN",
+      title: "THE INVISIBLE LINE",
+      desc: "時間は形にできるのか？1本のスリットが現在を切り取り続け、過ぎ去った身体の動きを空間の彫刻へと変換する。",
+      descEn: "Can time be sculpted? A single optical slit slices the present moment, extruding human motion into spatial form.",
+      url: "https://tnakajox.github.io/the-invisible-line/",
+      tilt: -1.9,
+      render(ctx, w, h, t) {
+        for (let x = 12; x < w - 12; x += 4) {
+          const dist = Math.abs(x - w * 0.5);
+          const wave = Math.sin(x * 0.06 - t * 2.5) * (24 - dist * 0.12);
+          ctx.strokeStyle = dist < 4 ? "#c85a4d" : "rgba(226,223,215,0.35)";
+          ctx.lineWidth = dist < 4 ? 2 : 1;
+          ctx.beginPath();
+          ctx.moveTo(x, h * 0.2 + wave);
+          ctx.lineTo(x, h * 0.8 - wave);
+          ctx.stroke();
+        }
+      }
+    },
+    {
+      id: "003", kanji: "参", category: "BODY",
       catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
       pair: "孤独 ↔ 回帰",
       sticker: "HORIZON // c",
@@ -1989,30 +2012,44 @@
       }
     },
     {
-      id: "003", kanji: "参", category: "BODY",
+      id: "004", kanji: "肆", category: "BODY",
       catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
-      pair: "現在 ↔ 軌跡",
-      sticker: "SLIT-SCAN",
-      title: "THE INVISIBLE LINE",
-      desc: "時間は形にできるのか？1本のスリットが現在を切り取り続け、過ぎ去った身体の動きを空間の彫刻へと変換する。",
-      descEn: "Can time be sculpted? A single optical slit slices the present moment, extruding human motion into spatial form.",
-      url: "https://tnakajox.github.io/the-invisible-line/",
-      tilt: -1.9,
+      pair: "風 ↔ 砂丘",
+      sticker: "AEOLIAN // SAND",
+      title: "SAND DUNE",
+      desc: "風と重力だけで立ち上がる無数の砂粒。干渉し合う風紋のうねりと崩落が、永遠に同じ形をとどめない砂丘の生成と消滅を刻む。",
+      descEn: "Countless grains sculpted solely by wind and gravity. Shifting aeolian ripples and avalanches trace the perpetual formation and dissolution of a dune.",
+      url: "https://tnakajox.github.io/Sand-dune/",
+      tilt: -1.6,
       render(ctx, w, h, t) {
-        for (let x = 12; x < w - 12; x += 4) {
-          const dist = Math.abs(x - w * 0.5);
-          const wave = Math.sin(x * 0.06 - t * 2.5) * (24 - dist * 0.12);
-          ctx.strokeStyle = dist < 4 ? "#c85a4d" : "rgba(226,223,215,0.35)";
-          ctx.lineWidth = dist < 4 ? 2 : 1;
+        const layers = 8;
+        for (let l = 0; l < layers; l++) {
+          const prog = l / (layers - 1);
+          const baseY = h * (0.34 + prog * 0.48);
+          const amp = (1 - prog * 0.35) * 24;
           ctx.beginPath();
-          ctx.moveTo(x, h * 0.2 + wave);
-          ctx.lineTo(x, h * 0.8 - wave);
+          ctx.moveTo(12, h - 12);
+          for (let x = 12; x <= w - 12; x += 4) {
+            const nx = (x - 12) / (w - 24);
+            const crest = Math.sin(nx * Math.PI * 1.45 + t * 0.55 + l * 0.65) * amp;
+            const ripple = Math.sin(x * 0.14 - t * 1.6 + l * 1.2) * (2.2 * (1 - prog * 0.5));
+            ctx.lineTo(x, baseY - crest + ripple);
+          }
+          ctx.lineTo(w - 12, h - 12);
+          ctx.closePath();
+
+          const shade = Math.round(16 + prog * 28);
+          ctx.fillStyle = `rgba(${shade + 4}, ${shade + 2}, ${shade}, 0.88)`;
+          ctx.fill();
+
+          ctx.strokeStyle = l === 2 ? "#c85a4d" : `rgba(226, 223, 215, ${0.18 + prog * 0.42})`;
+          ctx.lineWidth = l === 2 ? 1.5 : 1;
           ctx.stroke();
         }
       }
     },
     {
-      id: "004", kanji: "肆", category: "BODY",
+      id: "005", kanji: "伍", category: "BODY",
       catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
       pair: "無色 ↔ 色彩",
       sticker: "CHROMA",
@@ -2036,7 +2073,7 @@
       }
     },
     {
-      id: "005", kanji: "伍", category: "BODY",
+      id: "006", kanji: "陸", category: "BODY",
       catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
       pair: "音 ↔ 形",
       sticker: "WAVEFORM",
@@ -2064,7 +2101,7 @@
       }
     },
     {
-      id: "006", kanji: "陸", category: "BODY",
+      id: "007", kanji: "漆", category: "BODY",
       catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
       pair: "見る ↔ 見られる",
       sticker: "GAZE",
@@ -2097,7 +2134,7 @@
       }
     },
     {
-      id: "007", kanji: "漆", category: "SYSTEM",
+      id: "008", kanji: "捌", category: "SYSTEM",
       catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
       pair: "完成 ↔ 未完成",
       sticker: "CRITIQUE",
@@ -2118,7 +2155,7 @@
       }
     },
     {
-      id: "008", kanji: "捌", category: "SYSTEM",
+      id: "009", kanji: "玖", category: "SYSTEM",
       catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
       pair: "空 ↔ 大地",
       sticker: "LIVE API",
@@ -2147,7 +2184,7 @@
       }
     },
     {
-      id: "009", kanji: "玖", category: "SYSTEM",
+      id: "010", kanji: "拾", category: "SYSTEM",
       catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
       pair: "遠い ↔ 頭上",
       sticker: "ORBIT // SGP4",
@@ -2176,7 +2213,7 @@
       }
     },
     {
-      id: "010", kanji: "拾", category: "SYSTEM",
+      id: "011", kanji: "拾壱", category: "SYSTEM",
       catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
       pair: "遠回り ↔ 近道",
       sticker: "ANNEALING",
