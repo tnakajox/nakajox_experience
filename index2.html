@@ -2463,24 +2463,72 @@
   // 6. VIKI Studio 風・立体デプス粒子ポートレート結像
   //    （スクロールで粒子が収束 → 結像後は3Dデプス彫刻＆呼吸＋筆反発）
   // =========================================================
+    // =========================================================
+  // 6. Viki Studio 風・3Dハーフトーン・ボックス彫刻
+  //    （3Dワイヤーフレームの箱 ＋ 網点ドット層 ＋ 指/マウスで3D回転）
+  // =========================================================
   const canvas = document.getElementById("mosaic-canvas");
   const ctx = canvas.getContext("2d");
   let W = window.innerWidth;
   let H = window.innerHeight;
   fitCanvasDPR(canvas, ctx, W, H);
 
-  // VIKI Studio 風の高精細点群（110×110グリッドから有効ピクセルを抽出）
-  const fbW = 110;
-  const fbH = 110;
+  // Viki Studio のような規則正しい網点グリッド（76 × 92）
+  const fbW = 76;
+  const fbH = 92;
   const faceBuffer = document.createElement("canvas");
   faceBuffer.width = fbW;
   faceBuffer.height = fbH;
   const fCtx = faceBuffer.getContext("2d");
 
-  let mosaicTiles = [];
-  let isPhotoPortrait = false;
+  let dots = [];
 
-  function buildFallbackTiles() {
+  // 3D回転角（初期状態はViki Studio 1枚目のように少し斜めにして立体感を見せる）
+  let rotY = 0.42;
+  let rotX = -0.14;
+  let targetRotY = 0.42;
+  let targetRotX = -0.14;
+
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let hasUserInteracted = false;
+
+  // 他のレイヤーに邪魔されないよう window 全体でタッチ・ドラッグを検知
+  window.addEventListener("pointerdown", (e) => {
+    // ボタンやリンクの上なら除外
+    if (e.target.closest("a, button, input")) return;
+    isDragging = true;
+    hasUserInteracted = true;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - dragStartX;
+    const dy = e.clientY - dragStartY;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+
+    targetRotY = Math.max(-1.2, Math.min(1.2, targetRotY + dx * 0.008));
+    targetRotX = Math.max(-0.8, Math.min(0.8, targetRotX + dy * 0.006));
+  });
+
+  window.addEventListener("pointerup", () => {
+    isDragging = false;
+  });
+
+  // ダブルタップ / ダブルクリックで正面（2枚目のスクショ状態）へピタッと合わせる
+  window.addEventListener("dblclick", (e) => {
+    if (e.target.closest("a, button, input")) return;
+    hasUserInteracted = true;
+    targetRotY = 0;
+    targetRotX = 0;
+    triggerGlitch(0.8);
+  });
+
+  function buildFallbackDots() {
     fCtx.fillStyle = "#000000";
     fCtx.fillRect(0, 0, fbW, fbH);
     const headGrad = fCtx.createRadialGradient(
@@ -2496,41 +2544,49 @@
     fCtx.fill();
 
     const data = fCtx.getImageData(0, 0, fbW, fbH).data;
-    const tiles = [];
+    const list = [];
     for (let y = 0; y < fbH; y++) {
       for (let x = 0; x < fbW; x++) {
         const idx = (y * fbW + x) * 4;
         const luma = data[idx] / 255;
         if (luma < 0.08) continue;
 
-        const nx = (x - fbW * 0.5) / (fbW * 0.5);
-        const ny = (y - fbH * 0.5) / (fbH * 0.5);
-        const radial = Math.max(0, 1 - Math.hypot(nx, ny * 0.85));
-        const depth = Math.pow(luma, 1.15) * 0.7 + radial * 0.3;
+        const nx = (x - fbW * 0.5) / (fbW * 0.45);
+        const ny = (y - fbH * 0.48) / (fbH * 0.48);
+        const dome = Math.max(0, 1 - Math.hypot(nx, ny));
+        // 奥行き（Z）：箱の奥から手前へ立体的に配置
+        const baseZ = (dome * 0.65 + luma * 0.35 - 0.35) * 26;
+        // 散らばり層（斜めに見たときだけ前後へズレる層）
+        const scatterZ = ((x + y) % 5 - 2) * 5.5;
 
-        tiles.push({
+        list.push({
           gx: x - fbW * 0.5,
           gy: y - fbH * 0.5,
+          baseZ,
+          scatterZ,
           tone: luma,
-          depth,
-          sizeFactor: 0.42 + luma * 0.48,
-          scatterX: (Math.random() - 0.5) * 1600,
-          scatterY: (Math.random() - 0.5) * 1200,
-          scatterZ: 0.35 + Math.random() * 2.4,
-          seed: Math.random() * Math.PI * 2,
-          freq: 0.7 + Math.random() * 0.9
+          seed: (x * 13 + y * 7) % 62
         });
       }
     }
-    mosaicTiles = tiles;
+    dots = list;
   }
 
-  function buildTilesFromPortrait(img) {
+  function buildDotsFromPortrait(img) {
     fCtx.clearRect(0, 0, fbW, fbH);
-    const minSide = Math.min(img.width, img.height);
-    const sx = (img.width - minSide) * 0.5;
-    const sy = (img.height - minSide) * 0.5;
-    fCtx.drawImage(img, sx, sy, minSide, minSide, 0, 0, fbW, fbH);
+    const aspect = fbW / fbH;
+    let sw = img.width;
+    let sh = img.height;
+    let sx = 0;
+    let sy = 0;
+    if (sw / sh > aspect) {
+      sw = sh * aspect;
+      sx = (img.width - sw) * 0.5;
+    } else {
+      sh = sw / aspect;
+      sy = (img.height - sh) * 0.5;
+    }
+    fCtx.drawImage(img, sx, sy, sw, sh, 0, 0, fbW, fbH);
 
     const imgData = fCtx.getImageData(0, 0, fbW, fbH).data;
     const total = fbW * fbH;
@@ -2542,7 +2598,7 @@
       lumaMap[i] = (0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2]) / 255;
     }
 
-    // 外周からつながっている明るい白壁（luma > 0.78）だけを背景として除外
+    // 外周の白背景を自動カット
     const queue = [];
     for (let x = 0; x < fbW; x++) {
       if (lumaMap[x] > 0.78) { isBg[x] = 1; queue.push(x); }
@@ -2576,195 +2632,188 @@
       }
     }
 
-    const tiles = [];
+    const list = [];
     for (let y = 0; y < fbH; y++) {
       for (let x = 0; x < fbW; x++) {
         const pIdx = y * fbW + x;
         if (isBg[pIdx]) continue;
 
         const luma = lumaMap[pIdx];
-        // 暗すぎる影も微細な粒子として残し、濃淡のグラデーションを滑らかにする
         if (luma < 0.04) continue;
 
-        const contrasted = Math.min(1, Math.max(0.06, (luma - 0.02) * 1.18));
+        const contrasted = Math.min(1, Math.max(0.08, (luma - 0.02) * 1.18));
 
-        // 顔の立体デプス（明るさ＋顔中心からの丸みで3DのZ軸を形成）
-        const nx = (x - fbW * 0.5) / (fbW * 0.42);
+        // 顔の立体デプス（箱の中に立体として収まるZ座標）
+        const nx = (x - fbW * 0.5) / (fbW * 0.45);
         const ny = (y - fbH * 0.48) / (fbH * 0.48);
         const dome = Math.max(0, 1 - Math.hypot(nx, ny));
-        const depth = Math.pow(contrasted, 1.1) * 0.68 + dome * 0.32;
+        const baseZ = (dome * 0.6 + contrasted * 0.4 - 0.35) * 28;
 
-        // 明るい部分ほど粒子が少し大きく、暗部は極小の砂粒になる
-        const sizeFactor = 0.34 + Math.pow(contrasted, 0.85) * 0.56;
+        // 斜めから見たときに箱の中で前後に散らばる奥行きの層（Viki Studio 1枚目の効果）
+        const hash = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+        const rand = hash - Math.floor(hash);
+        const scatterZ = (rand - 0.5) * 26;
 
-        tiles.push({
+        list.push({
           gx: x - fbW * 0.5,
           gy: y - fbH * 0.5,
+          baseZ,
+          scatterZ,
           tone: contrasted,
-          depth,
-          sizeFactor,
-          scatterX: (Math.random() - 0.5) * 1650,
-          scatterY: (Math.random() - 0.5) * 1250,
-          scatterZ: 0.3 + Math.random() * 2.5,
-          seed: Math.random() * Math.PI * 2,
-          freq: 0.7 + Math.random() * 0.9
+          seed: rand * Math.PI * 2
         });
       }
     }
 
-    if (tiles.length > 200) {
-      mosaicTiles = tiles;
-      isPhotoPortrait = true;
+    if (list.length > 200) {
+      dots = list;
     }
   }
 
-  buildFallbackTiles();
+  buildFallbackDots();
   const portraitImg = new Image();
-  portraitImg.onload = () => buildTilesFromPortrait(portraitImg);
+  portraitImg.onload = () => buildDotsFromPortrait(portraitImg);
   portraitImg.src = PORTRAIT_SRC;
 
-  let faceWasLocked = false;
-  let lastScroll = 0;
   const mosaicReadout = document.getElementById("mosaic-readout");
   const mosaicSec = document.getElementById("mosaic");
 
-  function mosaicProgress() {
+  function mosaicVisibility() {
     const r = mosaicSec.getBoundingClientRect();
     const vh = window.innerHeight;
     const s = vh - r.top;
-    const raw = Math.min(1, Math.max(0, (s - 0.3 * vh) / (0.8 * vh)));
-    const fadeOut = 1 - Math.min(1, Math.max(0, (s - (r.height - 0.6 * vh)) / (0.6 * vh)));
-    return { raw, fadeOut };
+    const fadeIn = Math.min(1, Math.max(0, s / (0.4 * vh)));
+    const fadeOut = 1 - Math.min(1, Math.max(0, (s - (r.height - 0.5 * vh)) / (0.5 * vh)));
+    return Math.min(fadeIn, fadeOut);
   }
 
-  window.addEventListener("scroll", () => {
-    const pct = Math.round(mosaicProgress().raw * 100);
-    if (pct >= 100 && !faceWasLocked) {
-      faceWasLocked = true;
-      triggerGlitch(1.25);
-    } else if (pct < 85) {
-      faceWasLocked = false;
-    }
-
-    if (Math.abs(window.scrollY - lastScroll) > 320) {
-      triggerGlitch(0.45);
-      lastScroll = window.scrollY;
-    }
-
-    mosaicReadout.textContent = pct === 0
-      ? `SILENCE // 0%`
-      : pct < 100
-        ? `RECONSTRUCTING // ${pct}%`
-        : `PARTICLES LOCKED // 100%`;
-  }, { passive: true });
+  // 3D座標を回転＋透視投影して2D画面座標に変換するヘルパー
+  function project3D(x, y, z, cosY, sinY, cosX, sinX, cx, cy, unit, fov) {
+    const x1 = x * cosY - z * sinY;
+    const z1 = x * sinY + z * cosY;
+    const y2 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX;
+    const p = fov / Math.max(90, fov - z2);
+    return {
+      x: cx + x1 * unit * p,
+      y: cy + y2 * unit * p,
+      p
+    };
+  }
 
   let t = 0;
   function renderMosaic() {
-    if (!document.hidden && mosaicProgress().fadeOut > 0.01) {
+    const vis = mosaicVisibility();
+    if (!document.hidden && vis > 0.01) {
       t += 0.016;
       ctx.clearRect(0, 0, W, H);
 
-      smoothMx += (mx - smoothMx) * 0.1;
-      smoothMy += (my - smoothMy) * 0.1;
-
-      const { raw, fadeOut } = mosaicProgress();
-      const assemble = 1 - Math.pow(1 - raw, 3);
-
-      if (fadeOut > 0.01) {
-        const baseCenterX = W > 860 ? W * 0.67 : W * 0.5;
-        const baseCenterY = H * (W > 860 ? 0.5 : 0.28);
-
-        // 110×110グリッドに合わせてコンパクトかつ高密度なスケールに設定
-        const cellUnit = Math.min(W, H) * 0.0044;
-
-        // VIKI Studio 風の3D首振りパララックス（マウスの位置でZ軸の奥行き差が傾く）
-        const normX = hasMoved ? (smoothMx / W - 0.5) * 2 : Math.sin(t * 0.35) * 0.22;
-        const normY = hasMoved ? (smoothMy / H - 0.5) * 2 : Math.cos(t * 0.28) * 0.16;
-
-        const glitchRow = glitchIntensity > 0.08 ? Math.floor((Math.random() - 0.5) * fbH) : 999;
-        const glitchShiftX = glitchIntensity > 0.08 ? (Math.random() - 0.5) * 48 * glitchIntensity : 0;
-
-        // 毛筆カーソルによる粒子分散半径
-        const repelRadius = Math.max(85, Math.min(W, H) * 0.12);
-        const TWO_PI = Math.PI * 2;
-
-        for (let i = 0; i < mosaicTiles.length; i++) {
-          const tile = mosaicTiles[i];
-          const rowOffset = Math.abs(tile.gy - glitchRow) < 3.2 ? glitchShiftX : 0;
-
-          // Z軸デプスに応じた3D視差シフト（鼻や頬が手前にせり出し、奥が沈む）
-          const parallaxX = normX * (16 + tile.depth * 26) * assemble;
-          const parallaxY = normY * (12 + tile.depth * 20) * assemble;
-
-          // 結像後（assemble=1）も VIKI Studio のように粒子ひとつひとつが微細に呼吸・浮遊する
-          const breatheAmp = 0.65 + (1 - tile.depth) * 1.15;
-          const breatheX = Math.sin(t * tile.freq + tile.seed) * breatheAmp * assemble;
-          const breatheY = Math.cos(t * tile.freq * 0.88 + tile.seed) * breatheAmp * assemble;
-
-          const baseTx = baseCenterX + parallaxX + tile.gx * cellUnit + breatheX + rowOffset;
-          const baseTy = baseCenterY + parallaxY + tile.gy * cellUnit + breatheY;
-
-          // カーソルが近づいた粒子を空間へフワッと散らす
-          let repelX = 0;
-          let repelY = 0;
-          let repelScale = 1.0;
-
-          if (hasMoved && assemble > 0.35) {
-            const dx = baseTx - smoothMx;
-            const dy = baseTy - smoothMy;
-            const dist = Math.hypot(dx, dy);
-
-            if (dist < repelRadius && dist > 0.01) {
-              const force = Math.pow(1 - dist / repelRadius, 1.7) * assemble;
-              const angle = Math.atan2(dy, dx) + Math.sin(t * 2.2 + tile.seed) * 0.45;
-              const push = force * 58 * (0.5 + (tile.seed % 1));
-              repelX = Math.cos(angle) * push;
-              repelY = Math.sin(angle) * push;
-              repelScale = 1.0 + force * 0.45; // 散らばった粒子が光の粒として少し大きく輝く
-            }
-          }
-
-          const tx = baseTx + repelX;
-          const ty = baseTy + repelY;
-
-          // スクロール前の空間浮遊ノイズ
-          const driftX = Math.sin(t * 0.8 + tile.seed) * 24 * (1 - assemble);
-          const driftY = Math.cos(t * 0.72 + tile.seed) * 24 * (1 - assemble);
-
-          const cx = (tx + tile.scatterX + driftX) * (1 - assemble) + tx * assemble;
-          const cy = (ty + tile.scatterY + driftY) * (1 - assemble) + ty * assemble;
-
-          const scale = tile.scatterZ * (1 - assemble) + repelScale * assemble;
-          const radius = Math.max(0.55, cellUnit * tile.sizeFactor * scale * 0.56);
-
-          // 和紙の生成り白〜淡い銀白の階調
-          const rCol = Math.round(95 + tile.tone * 145);
-          const gCol = Math.round(93 + tile.tone * 142);
-          const bCol = Math.round(88 + tile.tone * 134);
-
-          const twinkle = 0.88 + 0.12 * Math.sin(t * 2.4 + tile.seed);
-          const presence = (0.35 + tile.tone * 0.65) * twinkle;
-          const alpha = (0.14 * (1 - assemble) + presence * 0.94 * assemble) * fadeOut;
-
-          // 粒子本体（円形光点）
-          ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${alpha})`;
-          ctx.beginPath();
-          ctx.arc(cx, cy, radius, 0, TWO_PI);
-          ctx.fill();
-
-          // ハイライト部（鼻筋・瞳・光沢）には極小の白いコアを重ねて発光感を演出
-          if (tile.tone > 0.68 && assemble > 0.4) {
-            ctx.fillStyle = `rgba(255, 253, 248, ${alpha * 0.65})`;
-            ctx.beginPath();
-            ctx.arc(cx, cy, radius * 0.45, 0, TWO_PI);
-            ctx.fill();
-          }
+      // 触っていない間はゆっくり首を振り、触ったら指・マウスの角度へ追従
+      if (!isDragging) {
+        if (!hasUserInteracted) {
+          targetRotY = Math.sin(t * 0.55) * 0.52;
+          targetRotX = Math.cos(t * 0.38) * 0.12;
+        } else if (Math.hypot(targetRotY, targetRotX) < 0.18) {
+          // 正面付近に来たらピタッと吸着
+          targetRotY *= 0.9;
+          targetRotX *= 0.9;
         }
+      }
+
+      rotY += (targetRotY - rotY) * 0.14;
+      rotX += (targetRotX - rotX) * 0.14;
+
+      // 正面（rotY=0, rotX=0）にどれだけ近いか (0 = 斜め散乱 / 1 = 正面結像)
+      const angleDist = Math.hypot(rotY, rotX);
+      const focus = Math.max(0, Math.min(1, 1 - angleDist / 0.55));
+      const focusEase = focus * focus * (3 - 2 * focus);
+
+      const degY = Math.round((rotY * 180) / Math.PI);
+      mosaicReadout.textContent = focusEase > 0.88
+        ? `BOX ALIGNED [${degY}°] // 100%`
+        : `DRAG BOX [${degY}°] // ${Math.round(focusEase * 100)}%`;
+
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+
+      const cx = W > 860 ? W * 0.66 : W * 0.5;
+      const cy = H * (W > 860 ? 0.5 : 0.34);
+      const unit = Math.min(W, H) * (W > 860 ? 0.0056 : 0.0052);
+      const fov = 320;
+
+      // ---------------------------------------------------------
+      // 1. Viki Studio 風の3Dワイヤーフレーム・ボックスを描画
+      // ---------------------------------------------------------
+      const bx = fbW * 0.52;
+      const by = fbH * 0.52;
+      const bz = 18; // 箱の奥行き
+      const corners = [
+        [-bx, -by, -bz], [bx, -by, -bz], [bx, by, -bz], [-bx, by, -bz],
+        [-bx, -by,  bz], [bx, -by,  bz], [bx, by,  bz], [-bx, by,  bz]
+      ].map(([x, y, z]) => project3D(x, y, z, cosY, sinY, cosX, sinX, cx, cy, unit, fov));
+
+      const edges = [
+        [0,1],[1,2],[2,3],[3,0], // 奥の面
+        [4,5],[5,6],[6,7],[7,4], // 手前の面
+        [0,4],[1,5],[2,6],[3,7]  // 奥行きをつなぐ4本の辺
+      ];
+
+      ctx.strokeStyle = `rgba(226, 223, 215, ${0.22 * vis})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (const [a, b] of edges) {
+        ctx.moveTo(corners[a].x, corners[a].y);
+        ctx.lineTo(corners[b].x, corners[b].y);
+      }
+      ctx.stroke();
+
+      // 箱の左上ラベル（Viki Studio スクショの小さなタグ風）
+      ctx.fillStyle = `rgba(226, 223, 215, ${0.45 * vis})`;
+      ctx.font = "9px 'JetBrains Mono', monospace";
+      ctx.fillText("NAKAJOX // 3D SCAN", corners[4].x + 6, corners[4].y + 12);
+
+      // ---------------------------------------------------------
+      // 2. 規則正しい網点ドット（ハーフトーン）を描画
+      // ---------------------------------------------------------
+      const TWO_PI = Math.PI * 2;
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+
+        // 斜めのときは箱の中で前後（scatterZ）に散らばり、正面を向くと顔の立体に揃う
+        const currentZ = d.baseZ + d.scatterZ * (1 - focusEase);
+
+        // わずかな空気のゆらぎ
+        const jitterX = Math.sin(t * 1.8 + d.seed) * 0.22 * (1 - focusEase * 0.6);
+        const jitterY = Math.cos(t * 1.6 + d.seed) * 0.22 * (1 - focusEase * 0.6);
+
+        const pt = project3D(
+          d.gx + jitterX,
+          d.gy + jitterY,
+          currentZ,
+          cosY, sinY, cosX, sinX,
+          cx, cy, unit, fov
+        );
+
+        // Viki Studio の網点表現：明るい/濃い部分ほどドットが大きく、暗い部分は極小
+        const maxDotR = unit * 0.46;
+        const r = Math.max(0.45, maxDotR * Math.pow(d.tone, 0.85) * pt.p);
+
+        const brightness = Math.round(130 + d.tone * 125);
+        const alpha = (0.35 + d.tone * 0.65) * vis;
+
+        ctx.fillStyle = `rgba(${brightness}, ${brightness}, ${brightness - 5}, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r, 0, TWO_PI);
+        ctx.fill();
       }
     }
     requestAnimationFrame(renderMosaic);
   }
   renderMosaic();
+
+      
 
 
   window.addEventListener("resize", () => {
