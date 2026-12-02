@@ -1,21 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TVX564"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nakajox Experience — 無色の緑色の実験室 | Colorless Green Ideas</title>
-<meta name="description" content="Nakajox Experience: An interactive digital art archive exploring Chomsky's syntactic paradox, temporal perception, and Japanese Wabi-Sabi minimalism.">
-<link rel="canonical" href="https://tnakajox.github.io/nakajox_experience/">
-<meta property="og:title" content="Nakajox Experience — Colorless Green Ideas">
-<meta property="og:description" content="Nine algorithmic experiments on body, perception, and system architecture. Featuring 64 FRAGMENTS.">
+<title>Nakajox Experience — Universal Will to Become | そうなろうとする万有意志</title>
+<meta name="description" content="Nakajox Experience（中城朋洋 /web制作・デザイン・動画 / electriclady inc.）—「そうなろうとする万有意志（Universal Will to Become）」をテーマに、身体・知覚・計算構造の境界を探る11のインタラクティブ・アート実験室。代表作『64 FRAGMENTS』ほか収録。">
+<link rel="canonical" href="https://joelabo.xyz/">
+<meta property="og:title" content="Nakajox Experience — Universal Will to Become">
+<meta property="og:description" content="中城朋洋 /web制作・デザイン・動画 /そうなろうとする万有意志。身体・知覚・計算構造の境界を探る11のインタラクティブ・アート実験標本。">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://tnakajox.github.io/nakajox_experience/">
-<meta property="og:image" content="https://tnakajox.github.io/nakajox_experience/og.png">
+<meta property="og:url" content="https://joelabo.xyz/">
+<meta property="og:image" content="https://joelabo.xyz/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23963e33'%3E中%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #050505;
@@ -31,7 +38,7 @@
     --line-strong: rgba(226, 223, 215, 0.36);
     --glitch-r: rgba(255, 36, 36, 0.85);
     --glitch-c: rgba(36, 240, 255, 0.85);
-    --display: 'Anton', sans-serif;
+    --display: 'Shippori Mincho', serif;
     --mincho: 'Shippori Mincho', serif;
     --mono: 'JetBrains Mono', monospace;
     --typewriter: var(--mono);
@@ -48,6 +55,8 @@
     background: var(--bg);
     color: var(--fg);
     font-family: var(--mincho);
+    font-feature-settings: "palt" 1;
+    font-kerning: normal;
     scroll-behavior: smooth;
   }
 
@@ -61,9 +70,6 @@
     cursor: none;
   }
 
-  /* =========================================
-     静寂の背景レイヤー（極薄の麻の葉文様＋微細粒子）
-     ========================================= */
   .asanoha-bg {
     position: fixed;
     inset: 0;
@@ -140,17 +146,17 @@
     writing-mode: vertical-rl;
     font-family: var(--mincho);
     font-size: 11px;
-    letter-spacing: 0.46em;
+    letter-spacing: 0.28em;
     color: rgba(226, 223, 215, 0.35);
     pointer-events: none;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
   }
   .vertical-rail::before {
     content: "";
     width: 1px;
-    height: 48px;
+    height: 44px;
     background: var(--wabi-rust);
   }
 
@@ -161,21 +167,22 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 5vw;
+    padding: 15px 5vw;
     border-bottom: 1px solid var(--line);
     background: rgba(5, 5, 5, 0.94);
     font-family: var(--mincho);
     font-size: 11px;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.14em;
   }
 
   .brand-lockup {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
     color: var(--fg);
     text-decoration: none;
     font-weight: 500;
+    letter-spacing: 0.1em;
   }
 
   .hanko-mini {
@@ -188,15 +195,17 @@
     color: var(--wabi-rust);
     font-size: 11px;
     font-weight: 700;
+    letter-spacing: 0;
   }
 
   .nav-group {
     display: flex;
-    gap: 24px;
+    gap: 20px;
   }
   .nav-group a {
     color: var(--muted);
     text-decoration: none;
+    letter-spacing: 0.12em;
     transition: color 0.25s;
   }
   .nav-group a:hover, .nav-group a:focus-visible {
@@ -204,9 +213,6 @@
     outline: none;
   }
 
-  /* =========================================
-     STAGE 01: 静寂のヒーロー
-     ========================================= */
   .hero-void {
     position: relative;
     z-index: 10;
@@ -222,7 +228,7 @@
   .hero-meta-top {
     font-family: var(--mincho);
     font-size: 11px;
-    letter-spacing: 0.3em;
+    letter-spacing: 0.18em;
     color: var(--muted);
     display: flex;
     justify-content: space-between;
@@ -239,7 +245,7 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
 
   .hanko-seal {
@@ -249,32 +255,40 @@
     font-family: var(--mincho);
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     padding: 2px 7px;
-  }
-
-  .hero-jp-sub {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.24em;
-    color: var(--muted);
   }
 
   .hero-title {
     font-family: var(--mincho);
-    font-size: clamp(26px, 3.5vw, 44px);
-    font-weight: 400;
-    line-height: 1.35;
-    letter-spacing: 0.18em;
+    font-size: clamp(28px, 3.8vw, 46px);
+    font-weight: 500;
+    line-height: 1.24;
+    letter-spacing: 0.08em;
     color: var(--fg);
-    margin-bottom: 38px;
+    margin-bottom: 36px;
   }
 
-  .hero-title span.jp-title-sub {
+  .hero-subtitle-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .en-title-sub {
     display: block;
-    margin-top: 8px;
-    font-size: clamp(13px, 1.3vw, 16px);
-    letter-spacing: 0.44em;
+    font-family: var(--mincho);
+    font-size: clamp(14px, 1.5vw, 18px);
+    font-weight: 400;
+    letter-spacing: 0.11em;
+    color: var(--paper);
+  }
+
+  .jp-title-sub {
+    display: block;
+    font-size: clamp(13px, 1.25vw, 15px);
+    letter-spacing: 0.22em;
     color: var(--muted);
   }
 
@@ -292,7 +306,7 @@
   .lead-tag {
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     color: var(--muted);
     margin-bottom: 10px;
   }
@@ -301,8 +315,8 @@
     font-family: var(--typewriter);
     font-size: clamp(17px, 2.2vw, 25px);
     font-weight: 400;
-    line-height: 1.4;
-    letter-spacing: 0.02em;
+    line-height: 1.38;
+    letter-spacing: 0.01em;
     color: var(--fg);
     min-height: 1.4em;
   }
@@ -336,8 +350,8 @@
     font-family: var(--mincho);
     font-size: clamp(13px, 1.25vw, 15px);
     color: #c6c3bb;
-    letter-spacing: 0.22em;
-    line-height: 1.9;
+    letter-spacing: 0.12em;
+    line-height: 1.85;
   }
 
   .chomsky-en {
@@ -345,8 +359,8 @@
     font-size: 12px;
     font-weight: 400;
     color: var(--muted);
-    letter-spacing: 0.04em;
-    line-height: 1.75;
+    letter-spacing: 0.02em;
+    line-height: 1.7;
   }
 
   .hero-meta-bottom {
@@ -357,13 +371,10 @@
     border-top: 1px solid var(--line);
     font-family: var(--mincho);
     font-size: 11px;
-    letter-spacing: 0.26em;
+    letter-spacing: 0.16em;
     color: var(--muted);
   }
 
-  /* =========================================
-     STAGE 02: スクロールで顔が形成され、滞在する空間
-     ========================================= */
   .mosaic-zone {
     position: relative;
     z-index: 10;
@@ -389,17 +400,17 @@
   .raw-caption .cap-id {
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     color: var(--muted);
     margin-bottom: 10px;
   }
 
   .raw-caption h2 {
     font-family: var(--mincho);
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 500;
-    letter-spacing: 0.16em;
-    line-height: 1.45;
+    letter-spacing: 0.08em;
+    line-height: 1.48;
     margin-bottom: 14px;
     color: var(--fg);
   }
@@ -407,8 +418,8 @@
   .raw-caption p {
     font-family: var(--mincho);
     font-size: 13px;
-    line-height: 2.05;
-    letter-spacing: 0.07em;
+    line-height: 1.95;
+    letter-spacing: 0.04em;
     color: #c2bfb7;
   }
 
@@ -418,14 +429,11 @@
     border-top: 1px solid var(--line);
     font-family: var(--sans);
     font-size: 11.5px;
-    line-height: 1.7;
-    letter-spacing: 0.03em;
+    line-height: 1.65;
+    letter-spacing: 0.02em;
     color: var(--muted);
   }
 
-  /* =========================================
-     STAGE 03: 主役作品フィーチャー『64 FRAGMENTS』
-     ========================================= */
   .featured-section {
     position: relative;
     z-index: 10;
@@ -457,7 +465,7 @@
     justify-content: space-between;
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     color: var(--muted);
     padding-bottom: 10px;
     border-bottom: 1px solid var(--line);
@@ -476,7 +484,7 @@
     justify-content: space-between;
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.09em;
     color: var(--muted);
     padding-top: 10px;
     margin-top: 12px;
@@ -495,7 +503,7 @@
     gap: 10px;
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     color: var(--fg);
   }
 
@@ -505,38 +513,41 @@
     font-family: var(--mincho);
     padding: 2px 7px;
     font-weight: 700;
+    letter-spacing: 0.08em;
   }
 
   .featured-title {
-    font-family: var(--display);
-    font-size: clamp(42px, 5.5vw, 72px);
-    line-height: 0.94;
-    letter-spacing: 0.02em;
+    font-family: var(--mincho);
+    font-size: clamp(32px, 4.2vw, 54px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: 0.06em;
     color: var(--fg);
   }
 
   .featured-question {
     font-family: var(--mincho);
     font-size: 16px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     color: var(--paper);
     border-left: 2px solid var(--wabi-rust);
     padding-left: 14px;
-    line-height: 1.7;
+    line-height: 1.65;
   }
 
   .featured-desc-jp {
     font-family: var(--mincho);
     font-size: 13.5px;
-    line-height: 2.05;
-    letter-spacing: 0.06em;
+    line-height: 1.98;
+    letter-spacing: 0.03em;
     color: #c2bfb7;
   }
 
   .featured-desc-en {
     font-family: var(--sans);
     font-size: 12.5px;
-    line-height: 1.8;
+    line-height: 1.75;
+    letter-spacing: 0.015em;
     color: var(--muted);
   }
 
@@ -547,9 +558,6 @@
     gap: 14px;
   }
 
-  /* =========================================
-     STAGE 04: 二領域・九つの実験標本アーカイブ
-     ========================================= */
   .archive-section {
     position: relative;
     z-index: 10;
@@ -586,7 +594,7 @@
   .zine-kicker-bar {
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     color: var(--muted);
   }
 
@@ -594,7 +602,7 @@
     font-family: var(--mincho);
     font-size: clamp(24px, 3.2vw, 38px);
     font-weight: 500;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.12em;
     line-height: 1.2;
   }
 
@@ -606,7 +614,7 @@
   .zine-issue {
     display: block;
     font-size: 11px;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.14em;
     color: var(--muted);
     margin-bottom: 8px;
   }
@@ -614,7 +622,7 @@
   .zine-counter {
     display: inline-block;
     font-size: 12px;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.14em;
     color: var(--fg);
     border: 1px solid var(--wabi-rust);
     padding: 4px 12px;
@@ -635,8 +643,8 @@
     color: var(--muted);
     font-family: var(--mincho);
     font-size: 12px;
-    letter-spacing: 0.16em;
-    padding: 8px 16px;
+    letter-spacing: 0.08em;
+    padding: 8px 15px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -646,7 +654,7 @@
   .cat-tab span.en-sub {
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.07em;
     opacity: 0.8;
   }
 
@@ -688,7 +696,7 @@
     width: 300px;
     background: var(--paper);
     color: var(--ink);
-    padding: 0 0 16px;
+    padding: 0 0 18px;
     border: 1px solid #9e998c;
     box-shadow:
       0 18px 36px rgba(0, 0, 0, 0.9),
@@ -761,7 +769,7 @@
     font-family: var(--mono);
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     padding: 2px 7px;
     border: 1px solid var(--ink);
   }
@@ -779,20 +787,20 @@
     font-family: var(--mincho);
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     color: #3d3b35;
     border-bottom: 1px solid rgba(17, 17, 16, 0.25);
     padding-bottom: 5px;
   }
 
   .mag-headline {
-    margin-top: 8px;
-    font-family: var(--display);
-    font-size: 26px;
-    letter-spacing: 0.02em;
-    line-height: 1.04;
+    margin-top: 10px;
+    font-family: var(--mincho);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    line-height: 1.25;
     color: var(--ink);
-    text-transform: uppercase;
     transition: color 0.25s ease;
   }
 
@@ -812,7 +820,7 @@
     font-family: var(--mincho);
     font-size: 11px;
     padding: 8px 16px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.12em;
     transition: background 0.2s, color 0.2s;
   }
   .cf-btn:hover, .cf-btn:focus-visible {
@@ -861,22 +869,23 @@
     font-size: 38px;
     font-weight: 500;
     line-height: 1;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     color: var(--paper);
   }
   .ed-meta .ed-cat {
     margin-top: 10px;
     font-family: var(--mincho);
     font-size: 11px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     color: var(--muted);
     line-height: 1.65;
   }
 
   .ed-body .ed-title {
-    font-family: var(--display);
-    font-size: 30px;
-    letter-spacing: 0.03em;
+    font-family: var(--mincho);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     color: var(--fg);
   }
 
@@ -884,8 +893,8 @@
     margin-top: 10px;
     font-family: var(--mincho);
     font-size: 13.5px;
-    line-height: 1.95;
-    letter-spacing: 0.05em;
+    line-height: 1.92;
+    letter-spacing: 0.03em;
     color: #d2cfc7;
   }
 
@@ -893,7 +902,8 @@
     margin-top: 8px;
     font-family: var(--sans);
     font-size: 12px;
-    line-height: 1.7;
+    line-height: 1.68;
+    letter-spacing: 0.015em;
     color: var(--muted);
   }
 
@@ -901,12 +911,12 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 14px 26px;
+    padding: 13px 24px;
     background: transparent;
     color: var(--paper);
     font-family: var(--mincho);
     font-size: 12px;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.12em;
     text-decoration: none;
     white-space: nowrap;
     border: 1px solid var(--paper);
@@ -919,9 +929,6 @@
     outline: none;
   }
 
-  /* =========================================
-     STAGE 05: CONTEMPORARY JAPANESE COLOPHON (四、奥付)
-     ========================================= */
   .colophon-section {
     position: relative;
     z-index: 10;
@@ -949,7 +956,7 @@
   .colophon-kicker {
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.15em;
     color: var(--muted);
     display: block;
     margin-bottom: 6px;
@@ -959,14 +966,14 @@
     font-family: var(--mincho);
     font-size: clamp(22px, 2.8vw, 32px);
     font-weight: 500;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.12em;
     color: var(--fg);
   }
 
   .colophon-loc {
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.15em;
     color: var(--muted);
   }
 
@@ -982,24 +989,25 @@
   .colophon-label {
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.15em;
     color: var(--muted);
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
 
   .colophon-name {
-    font-family: var(--display);
-    font-size: clamp(44px, 5.4vw, 72px);
-    line-height: 0.96;
-    letter-spacing: 0.02em;
+    font-family: var(--mincho);
+    font-size: clamp(32px, 3.8vw, 50px);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: 0.06em;
     color: var(--fg);
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
 
   .colophon-jp-row {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     margin-bottom: 12px;
   }
 
@@ -1007,28 +1015,39 @@
     font-family: var(--mincho);
     font-size: 20px;
     font-weight: 500;
-    letter-spacing: 0.34em;
+    letter-spacing: 0.18em;
     color: var(--paper);
   }
 
-  .hanko-square {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    border: 1.5px solid var(--wabi-rust);
-    color: var(--wabi-rust);
-    font-family: var(--mincho);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0;
+  .hanko-eroded-svg {
+    width: 32px;
+    height: 32px;
+    display: inline-block;
+    vertical-align: middle;
+    transform: rotate(-2.2deg);
+    filter: url(#seal-erosion);
+    opacity: 0.92;
   }
 
   .colophon-role {
     font-family: var(--mono);
     font-size: 12px;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+
+  .colophon-aside {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: auto;
+  }
+
+  .rakkan-note {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-style: italic;
+    letter-spacing: 0.08em;
     color: var(--muted);
   }
 
@@ -1042,7 +1061,7 @@
     border-bottom: 1px solid var(--line);
     font-family: var(--mono);
     font-size: 13px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     color: var(--fg);
     display: flex;
     justify-content: space-between;
@@ -1052,7 +1071,7 @@
   .practice-list li span.jp-tag {
     font-family: var(--mincho);
     font-size: 11px;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.12em;
     color: var(--muted);
   }
 
@@ -1060,9 +1079,15 @@
     padding-top: 32px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 28px;
+  }
+
+  .colophon-meta-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
   }
 
   .studio-block {
@@ -1071,36 +1096,83 @@
     gap: 6px;
   }
 
-  .studio-name {
+  .studio-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-family: var(--mincho);
     font-size: 18px;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.06em;
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    width: fit-content;
+    transition: color 0.25s, border-color 0.25s;
+  }
+
+  .studio-link:hover, .studio-link:focus-visible {
+    color: var(--paper);
+    border-bottom-color: var(--wabi-rust);
+    outline: none;
+  }
+
+  .studio-link .arrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--wabi-rust);
+  }
+
+  .contact-mail-link {
+    background: none;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding: 0 0 3px 0;
+    width: fit-content;
+    transition: color 0.25s, border-color 0.25s;
+  }
+
+  .contact-mail-link:hover, .contact-mail-link:focus-visible {
+    color: var(--paper);
+    border-bottom-color: var(--wabi-rust);
+    outline: none;
+  }
+
+  .footer-mail-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .footer-mail-btn:hover {
     color: var(--fg);
   }
 
   .studio-sub {
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 0.18em;
-    color: var(--muted);
-  }
-
-  .colophon-aside {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-  }
-
-  .rakkan-note {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-style: italic;
     letter-spacing: 0.12em;
     color: var(--muted);
   }
 
   @media (max-width: 860px) {
+    .nav-group { display: none; }
+    header { padding: 12px 5vw; }
+    .brand-lockup span:last-child { display: none; }
+
     .raw-caption {
       top: 52vh;
       max-width: none;
@@ -1112,6 +1184,9 @@
     .colophon-grid {
       grid-template-columns: 1fr;
       gap: 32px;
+    }
+    .colophon-meta-links {
+      gap: 28px;
     }
     .editorial-sheet {
       grid-template-columns: 1fr;
@@ -1156,30 +1231,61 @@
     .cf-controls { display: none; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .cursor-block { animation: none; }
-    .mag-polaroid { transition: none; }
-  }
-
   footer {
     position: relative;
     z-index: 10;
-    padding: 28px 5vw;
+    padding: 26px 5vw;
     border-top: 1px solid var(--line);
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 12px 24px;
     justify-content: space-between;
+    align-items: center;
     font-family: var(--mincho);
     font-size: 11px;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.12em;
     color: var(--muted);
     background: #050505;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover {
+    color: var(--fg);
   }
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+  <defs>
+    <filter id="seal-erosion" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="14" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="grain" />
+      <feColorMatrix in="grain" type="matrix" values="
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 -1.9 1.45" result="mask" />
+      <feComposite in="displaced" in2="mask" operator="in" />
+    </filter>
+  </defs>
+</svg>
 
 <div class="asanoha-bg"></div>
 <canvas id="mosaic-canvas"></canvas>
@@ -1189,7 +1295,7 @@
 <canvas id="brush-canvas"></canvas>
 
 <div class="vertical-rail" aria-hidden="true">
-  無色の緑色の実験室 ／／ 弐〇弐六
+  そうなろうとする万有意志 ／／ 弐〇弐六
 </div>
 
 <header>
@@ -1197,7 +1303,7 @@
     <span class="hanko-mini">中</span>
     <span>Nakajox Experience</span>
   </a>
-  <div id="mosaic-readout" style="color:var(--muted);font-family:var(--mono);font-size:11px;">SILENCE // 0%</div>
+  <div id="mosaic-readout" style="color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:0.08em;">SILENCE // 0%</div>
   <nav class="nav-group" aria-label="主要ナビゲーション">
     <a href="#mosaic">一、輪郭</a>
     <a href="#featured">二、主標本</a>
@@ -1211,18 +1317,20 @@
   <section class="hero-void">
     <div class="hero-meta-top">
       <span>横浜 ／／ 観測と実験の記録</span>
-      <span>MONOGRAPH // 09 WORKS</span>
+      <span>MONOGRAPH // 11 WORKS</span>
     </div>
 
     <div class="hero-center-block">
       <div class="hero-jp-line">
         <span class="hanko-seal">実験記録</span>
-        <span class="hero-jp-sub">UNIVERSAL WILL TO BECOME.</span>
       </div>
 
       <h1 class="hero-title">
         Nakajox Experience
-        <span class="jp-title-sub">無色の緑色の実験室</span>
+        <span class="hero-subtitle-group">
+          <span class="en-title-sub">Universal Will to Become</span>
+          <span class="jp-title-sub">そうなろうとする万有意志</span>
+        </span>
       </h1>
 
       <div class="wabi-rule"></div>
@@ -1252,13 +1360,13 @@
   <!-- STAGE 02: スクロールで顔が形成される瞬間 -->
   <section class="mosaic-zone" id="mosaic">
     <div class="raw-caption">
-      <div class="cap-id">01. PERCEPTION // 断片と結像</div>
-      <h2>無数の断片が、<br>ひとつの顔を結ぶ。</h2>
+      <div class="cap-id">1. PERCEPTION // 断片と結像</div>
+      <h2>断片は、<br>いつ顔になるのか。</h2>
       <p>
-        意味を持たないデジタル断片は、スクロールの深度に応じて引き合い、墨の濃淡のような陰影だけで「人間の顔」を結ぶ。結像の瞬間にのみ、静寂を破るノイズが走り、瞳はカーソルの動きを追い続ける。
+        意味を持たない無数の断片が、ひとつの顔を結ぶ。見ることと、見られること。その境界を探る。
       </p>
       <p class="en-note">
-        Isolated pixels carry no meaning on their own; through scroll depth, they converge into a human portrait that tracks your cursor, triggering a brief signal rupture upon recognition.
+        When do fragments become a face? Countless meaningless fragments converge into a single portrait—exploring the threshold between seeing and being seen.
       </p>
     </div>
   </section>
@@ -1301,25 +1409,25 @@
     </div>
   </section>
 
-  <!-- STAGE 04: 二領域・九つの実験標本アーカイブ -->
+  <!-- STAGE 04: 二領域・十一の実験標本アーカイブ -->
   <section class="archive-section" id="archive">
     <div class="zine-header">
       <div class="zine-header-left">
-        <span class="zine-kicker-bar">COMPLETE ARCHIVE // 09 EXPERIMENTS IN 02 DOMAINS</span>
-        <h2>二領域・九つの実験標本</h2>
+        <span class="zine-kicker-bar">COMPLETE ARCHIVE // 11 EXPERIMENTS IN 02 DOMAINS</span>
+        <h2>二領域・十一の実験標本</h2>
       </div>
       <div class="zine-right-meta">
         <span class="zine-issue">標本目録</span>
-        <span class="zine-counter" id="cf-counter">標本 01 / 09</span>
+        <span class="zine-counter" id="cf-counter">標本 01 / 11</span>
       </div>
     </div>
 
     <div class="cat-filter-bar" role="tablist" aria-label="実験領域カテゴリ">
       <button type="button" class="cat-tab active" data-cat="ALL" role="tab" aria-selected="true">
-        全標本 [09] <span class="en-sub">ALL</span>
+        全標本 [11] <span class="en-sub">ALL</span>
       </button>
       <button type="button" class="cat-tab" data-cat="BODY" role="tab" aria-selected="false">
-        壱・身体と知覚 [05] <span class="en-sub">BODY &amp; PERCEPTION</span>
+        壱・身体と知覚 [07] <span class="en-sub">BODY &amp; PERCEPTION</span>
       </button>
       <button type="button" class="cat-tab" data-cat="SYSTEM" role="tab" aria-selected="false">
         弐・計算と構造 [04] <span class="en-sub">SYSTEM &amp; STRUCTURE</span>
@@ -1332,7 +1440,7 @@
 
     <div class="cf-controls">
       <button type="button" class="cf-btn" id="btn-prev" aria-label="前の作品">← 前頁</button>
-      <input type="range" min="0" max="8" value="0" class="cf-slider" id="cf-slider" aria-label="作品スライダー">
+      <input type="range" min="0" max="10" value="0" class="cf-slider" id="cf-slider" aria-label="作品スライダー">
       <button type="button" class="cf-btn" id="btn-next" aria-label="次の作品">次頁 →</button>
     </div>
 
@@ -1367,7 +1475,12 @@
           <div class="colophon-name">TOMOHIRO<br>NAKAJO</div>
           <div class="colophon-jp-row">
             <span class="colophon-jp-name">中城 朋洋</span>
-            <span class="hanko-square" aria-label="作家印">中</span>
+            <svg class="hanko-eroded-svg" viewBox="0 0 36 36" aria-label="作家印 中">
+              <rect x="2.5" y="2.5" width="31" height="31" fill="none" stroke="#963e33" stroke-width="2.6" />
+              <line x1="2.5" y1="11" x2="5" y2="11" stroke="#050505" stroke-width="2.5" />
+              <line x1="33.5" y1="24" x2="31" y2="24" stroke="#050505" stroke-width="2.5" />
+              <text x="18" y="25" text-anchor="middle" fill="#963e33" font-family="'Shippori Mincho', serif" font-weight="700" font-size="20">中</text>
+            </svg>
           </div>
           <div class="colophon-role">CREATOR / ARTIST</div>
         </div>
@@ -1385,15 +1498,32 @@
       </div>
 
       <div class="colophon-studio-bar">
-        <div class="studio-block">
-          <div class="colophon-label" style="margin-bottom:2px;">03 / STUDIO</div>
-          <div class="studio-name">electriclady inc.</div>
-          <div class="studio-sub">INDEPENDENT CREATIVE STUDIO — YOKOHAMA, JAPAN</div>
+        <div class="colophon-meta-links">
+          <div class="studio-block">
+            <div class="colophon-label" style="margin-bottom:2px;">03 / STUDIO</div>
+            <a href="https://electriclady.xyz" target="_blank" rel="noopener" class="studio-link">
+              electriclady inc. <span class="arrow">↗</span>
+            </a>
+            <div class="studio-sub">INDEPENDENT CREATIVE STUDIO — YOKOHAMA</div>
+          </div>
+
+          <div class="studio-block">
+            <div class="colophon-label" style="margin-bottom:2px;">04 / CONTACT</div>
+            <button type="button" class="contact-mail-link js-contact-trigger" data-u="nakajo" data-d="electriclady.xyz" aria-label="メールで問い合わせる">
+              <span class="js-mail-label">nakajo [at] electriclady.xyz</span>
+            </button>
+            <div class="studio-sub">CLICK TO LAUNCH MAILER // INQUIRIES &amp; COMMISSIONS / EXHIBITIONS</div>
+          </div>
         </div>
 
         <div class="colophon-aside">
           <span class="rakkan-note">Why so serious?</span>
-          <span class="hanko-square" aria-label="スタジオ印">印</span>
+          <svg class="hanko-eroded-svg" viewBox="0 0 36 36" aria-label="スタジオ印 印" style="transform: rotate(1.8deg);">
+            <rect x="2.5" y="2.5" width="31" height="31" fill="none" stroke="#963e33" stroke-width="2.6" />
+            <line x1="14" y1="2.5" x2="17" y2="2.5" stroke="#050505" stroke-width="2.6" />
+            <line x1="2.5" y1="27" x2="5" y2="27" stroke="#050505" stroke-width="2.6" />
+            <text x="18" y="25" text-anchor="middle" fill="#963e33" font-family="'Shippori Mincho', serif" font-weight="700" font-size="19">印</text>
+          </svg>
         </div>
       </div>
     </div>
@@ -1401,23 +1531,23 @@
 </main>
 
 <footer>
-  <span>Nakajox Experience — 無色の緑色の実験室</span>
-  <span>© electriclady inc.</span>
+  <span>Nakajox Experience — Universal Will to Become</span>
+  <div class="footer-links">
+    <button type="button" class="footer-mail-btn js-contact-trigger" data-u="nakajo" data-d="electriclady.xyz">CONTACT ↗</button>
+    <a href="https://electriclady.xyz" target="_blank" rel="noopener">© electriclady inc. ↗</a>
+  </div>
 </footer>
 
 <script>
 (() => {
+  const PORTRAIT_SRC = "portrait.jpg";
+
   function fitCanvasDPR(canvas, ctx, cssW, cssH) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.floor(cssW * dpr);
     canvas.height = Math.floor(cssH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { w: cssW, h: cssH };
-  }
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (matchMedia("(pointer:fine)").matches && !reduceMotion.matches) {
-    document.body.classList.add("brush-active");
   }
 
   // =========================================================
@@ -1432,9 +1562,8 @@
   let glitchIntensity = 0;
   let glitchRafId = null;
 
-  function triggerGlitch(power = 1.1) {
-    if (reduceMotion.matches) return;
-    glitchIntensity = Math.min(2.0, glitchIntensity + power);
+  function triggerGlitch(power = 1.0) {
+    glitchIntensity = Math.min(1.0, glitchIntensity + power);
     document.body.classList.add("glitch-spike");
     setTimeout(() => {
       document.body.classList.remove("glitch-spike");
@@ -1447,27 +1576,25 @@
   }
 
   function renderGlitchBurst() {
-    gCtx.globalCompositeOperation = "source-over";
-    gCtx.fillStyle = "rgba(0, 0, 0, 0.16)";
-    gCtx.fillRect(0, 0, gW, gH);
+    gCtx.clearRect(0, 0, gW, gH);
 
-    if (glitchIntensity > 0.03) {
-      const sliceCount = Math.floor(8 + glitchIntensity * 18);
+    if (glitchIntensity > 0.04) {
+      const sliceCount = Math.floor(8 + glitchIntensity * 14);
       for (let i = 0; i < sliceCount; i++) {
         const sy = Math.random() * gH;
-        const sh = 2 + Math.random() * (28 * glitchIntensity);
-        const sx = Math.random() * gW * 0.55;
-        const sw = 100 + Math.random() * (gW * 0.72);
-        const shift = (Math.random() - 0.5) * 75 * glitchIntensity;
+        const sh = 2 + Math.random() * (22 * glitchIntensity);
+        const sx = Math.random() * gW * 0.5;
+        const sw = 120 + Math.random() * (gW * 0.72);
+        const shift = (Math.random() - 0.5) * 68 * glitchIntensity;
 
-        gCtx.fillStyle = `rgba(255, 36, 36, ${Math.min(0.42, 0.22 * glitchIntensity)})`;
+        gCtx.fillStyle = `rgba(255, 36, 36, ${Math.min(0.42, 0.24 * glitchIntensity)})`;
         gCtx.fillRect(sx + shift, sy, sw, sh);
 
-        gCtx.fillStyle = `rgba(36, 240, 255, ${Math.min(0.42, 0.22 * glitchIntensity)})`;
+        gCtx.fillStyle = `rgba(36, 240, 255, ${Math.min(0.42, 0.24 * glitchIntensity)})`;
         gCtx.fillRect(sx - shift, sy + 1, sw, sh);
 
-        if (Math.random() < 0.48) {
-          gCtx.fillStyle = `rgba(235, 232, 224, ${Math.min(0.48, 0.25 * glitchIntensity)})`;
+        if (Math.random() < 0.45) {
+          gCtx.fillStyle = `rgba(235, 232, 224, ${Math.min(0.42, 0.28 * glitchIntensity)})`;
           gCtx.fillRect(0, sy, gW, 1.5);
         }
       }
@@ -1482,7 +1609,7 @@
   }
 
   // =========================================================
-  // 2. 日本の毛筆カーソル
+  // 2. 日本の毛筆・墨カーソル
   // =========================================================
   const brushCanvas = document.getElementById("brush-canvas");
   const bCtx = brushCanvas.getContext("2d");
@@ -1500,12 +1627,12 @@
 
   const BRISTLES = [
     { ox: 0,     oy: 0,     scale: 1.0 },
-    { ox: -0.32, oy: -0.25, scale: 0.42 },
-    { ox: 0.34,  oy: 0.22,  scale: 0.40 },
-    { ox: -0.58, oy: 0.18,  scale: 0.24 },
-    { ox: 0.55,  oy: -0.22, scale: 0.22 },
-    { ox: -0.78, oy: -0.15, scale: 0.14 },
-    { ox: 0.76,  oy: 0.16,  scale: 0.14 }
+    { ox: -0.34, oy: -0.26, scale: 0.48 },
+    { ox: 0.36,  oy: 0.24,  scale: 0.46 },
+    { ox: -0.60, oy: 0.20,  scale: 0.28 },
+    { ox: 0.58,  oy: -0.24, scale: 0.26 },
+    { ox: -0.82, oy: -0.16, scale: 0.18 },
+    { ox: 0.80,  oy: 0.18,  scale: 0.18 }
   ];
 
   const strokes = [];
@@ -1518,7 +1645,10 @@
     }
   }
 
-  window.addEventListener("mousemove", (e) => {
+  window.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    document.body.classList.add("brush-active");
+
     const now = performance.now();
     const dx = e.clientX - mx;
     const dy = e.clientY - my;
@@ -1529,45 +1659,43 @@
     my = e.clientY;
     hasMoved = true;
 
-    if (reduceMotion.matches) return;
-
-    if (!currentStroke || now - lastMoveTime > 140) {
+    if (!currentStroke || now - lastMoveTime > 150) {
       currentStroke = { points: [] };
       strokes.push(currentStroke);
-      splatters.push({ x: mx, y: my, r: 7.5, t: now, life: 820 });
+      splatters.push({ x: mx, y: my, r: 9.5, t: now, life: 1150 });
     }
 
     lastMoveTime = now;
-    const targetWidth = Math.max(1.5, Math.min(18.5, 19.0 - speed * 0.26));
+    const targetWidth = Math.max(2.2, Math.min(26.0, 26.5 - speed * 0.32));
 
     currentStroke.points.push({ x: mx, y: my, w: targetWidth, speed, angle, t: now });
-    if (currentStroke.points.length > 65) currentStroke.points.shift();
+    if (currentStroke.points.length > 85) currentStroke.points.shift();
 
-    if (speed > 32 && Math.random() < 0.45) {
+    if (speed > 24 && Math.random() < 0.58) {
       splatters.push({
-        x: mx + (Math.random() - 0.5) * 26,
-        y: my + (Math.random() - 0.5) * 26,
-        r: 1.0 + Math.random() * 2.2,
+        x: mx + (Math.random() - 0.5) * 32,
+        y: my + (Math.random() - 0.5) * 32,
+        r: 1.2 + Math.random() * 2.8,
         t: now,
-        life: 640
+        life: 880
       });
     }
     ensureBrushLoop();
   });
 
-  window.addEventListener("mousedown", (e) => {
-    if (reduceMotion.matches) return;
+  window.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch") return;
     const now = performance.now();
-    splatters.push({ x: e.clientX, y: e.clientY, r: 11.0, t: now, life: 900 });
-    for (let k = 0; k < 9; k++) {
-      const ang = (Math.PI * 2 * k) / 9 + (Math.random() - 0.5) * 0.4;
-      const dist = 8 + Math.random() * 32;
+    splatters.push({ x: e.clientX, y: e.clientY, r: 14.0, t: now, life: 1200 });
+    for (let k = 0; k < 12; k++) {
+      const ang = (Math.PI * 2 * k) / 12 + (Math.random() - 0.5) * 0.45;
+      const dist = 10 + Math.random() * 38;
       splatters.push({
         x: e.clientX + Math.cos(ang) * dist,
         y: e.clientY + Math.sin(ang) * dist,
-        r: 1.2 + Math.random() * 3.5,
+        r: 1.4 + Math.random() * 4.0,
         t: now,
-        life: 750
+        life: 960
       });
     }
     ensureBrushLoop();
@@ -1576,7 +1704,7 @@
   function renderCalligraphyBrush() {
     bCtx.clearRect(0, 0, bW, bH);
     const now = performance.now();
-    const strokeLife = 820;
+    const strokeLife = 1150;
 
     for (let s = strokes.length - 1; s >= 0; s--) {
       const pts = strokes[s].points;
@@ -1593,24 +1721,24 @@
         const p0 = pts[i - 1];
         const p1 = pts[i];
         const ageRatio = Math.max(0, 1 - (now - p1.t) / strokeLife);
-        const tipFactor = Math.min(1, i / 4);
-        const taper = Math.pow(ageRatio, 1.3) * tipFactor;
+        const tipFactor = Math.min(1, i / 3);
+        const taper = Math.pow(ageRatio, 1.15) * tipFactor;
         const baseW = p1.w * taper;
-        if (baseW < 0.2) continue;
+        if (baseW < 0.25) continue;
 
         const perpX = -Math.sin(p1.angle);
         const perpY = Math.cos(p1.angle);
 
         for (let b = 0; b < BRISTLES.length; b++) {
           const br = BRISTLES[b];
-          if (p1.speed > 26 && b > 2 && (i + b) % 2 === 0) continue;
+          if (p1.speed > 20 && b > 2 && (i + b) % 2 === 0) continue;
 
-          const offsetMag = baseW * 0.42;
+          const offsetMag = baseW * 0.44;
           bCtx.beginPath();
           bCtx.moveTo(p0.x + perpX * br.ox * offsetMag, p0.y + perpY * br.ox * offsetMag);
           bCtx.lineTo(p1.x + perpX * br.ox * offsetMag, p1.y + perpY * br.ox * offsetMag);
-          bCtx.strokeStyle = `rgba(255, 255, 255, ${taper * (b === 0 ? 0.95 : 0.65)})`;
-          bCtx.lineWidth = Math.max(0.5, baseW * br.scale);
+          bCtx.strokeStyle = `rgba(255, 255, 255, ${taper * (b === 0 ? 1.0 : 0.72)})`;
+          bCtx.lineWidth = Math.max(0.6, baseW * br.scale);
           bCtx.stroke();
         }
       }
@@ -1623,16 +1751,16 @@
         splatters.splice(i, 1);
         continue;
       }
-      bCtx.fillStyle = `rgba(255, 255, 255, ${Math.pow(lifeRatio, 1.4) * 0.9})`;
+      bCtx.fillStyle = `rgba(255, 255, 255, ${Math.pow(lifeRatio, 1.25) * 0.95})`;
       bCtx.beginPath();
-      bCtx.arc(sp.x, sp.y, sp.r * Math.pow(lifeRatio, 0.5), 0, Math.PI * 2);
+      bCtx.arc(sp.x, sp.y, sp.r * Math.pow(lifeRatio, 0.45), 0, Math.PI * 2);
       bCtx.fill();
     }
 
     if (hasMoved) {
       bCtx.fillStyle = "#ffffff";
       bCtx.beginPath();
-      bCtx.arc(mx, my, 2.4, 0, Math.PI * 2);
+      bCtx.arc(mx, my, 3.0, 0, Math.PI * 2);
       bCtx.fill();
     }
 
@@ -1671,16 +1799,11 @@
       }
     } else {
       subEl.classList.add("show");
-      triggerGlitch(1.25);
+      triggerGlitch(0.95);
     }
   }
 
-  if (reduceMotion.matches) {
-    typedEl.textContent = sentence;
-    subEl.classList.add("show");
-  } else {
-    setTimeout(typeNextChar, 300);
-  }
+  setTimeout(typeNextChar, 300);
 
   // =========================================================
   // 4. 主役作品『64 FRAGMENTS』インタラクティブ8×8時空間ステージ
@@ -1774,7 +1897,7 @@
   featuredObserver.observe(document.getElementById("featured"));
 
   // =========================================================
-  // 5. 二領域（壱・身体と知覚 [05] / 弐・計算と構造 [04]）全9標本
+  // 5. 二領域（壱・身体と知覚 [07] / 弐・計算と構造 [04]）全11標本
   // =========================================================
   const ALL_WORKS = [
     {
@@ -1814,7 +1937,7 @@
       desc: "時間は形にできるのか？1本のスリットが現在を切り取り続け、過ぎ去った身体の動きを空間の彫刻へと変換する。",
       descEn: "Can time be sculpted? A single optical slit slices the present moment, extruding human motion into spatial form.",
       url: "https://tnakajox.github.io/the-invisible-line/",
-      tilt: 1.9,
+      tilt: -1.9,
       render(ctx, w, h, t) {
         for (let x = 12; x < w - 12; x += 4) {
           const dist = Math.abs(x - w * 0.5);
@@ -1831,13 +1954,162 @@
     {
       id: "003", kanji: "参", category: "BODY",
       catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
+      pair: "孤独 ↔ 回帰",
+      sticker: "HORIZON // c",
+      title: "RE. RISE",
+      desc: "宇宙は広すぎて、光でさえ隣の恒星に届くまで4.24年かかる。触れた場所に生まれた波紋は過去の誰かの光点と一瞬だけ共鳴して消えるが、地球は回り続け、ただ日は昇る。",
+      descEn: "Space is so vast that even light takes 4.24 years to reach the nearest star. Ripples resonate briefly with past traces before fading, yet the Earth keeps turning and the sun rises.",
+      url: "https://tnakajox.github.io/re-rised/",
+      tilt: 1.7,
+      render(ctx, w, h, t) {
+        const horizonY = Math.round(h * 0.58) + 0.5;
+        const sunX = w * 0.5 + Math.cos(t * 0.35) * (w * 0.24);
+        const sunY = horizonY - Math.sin(t * 0.35) * (h * 0.24);
+
+        const glow = ctx.createRadialGradient(sunX, horizonY, 0, sunX, horizonY, w * 0.45);
+        glow.addColorStop(0, "rgba(226, 223, 215, 0.14)");
+        glow.addColorStop(1, "rgba(5, 5, 5, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, horizonY);
+
+        if (sunY <= horizonY) {
+          ctx.fillStyle = "#e2dfd7";
+          ctx.beginPath();
+          ctx.arc(sunX, sunY, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.strokeStyle = "rgba(226, 223, 215, 0.35)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(sunX, sunY, 3.5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = "rgba(226, 223, 215, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(14, horizonY);
+        ctx.lineTo(w - 14, horizonY);
+        ctx.stroke();
+
+        const cycle = (t * 0.42) % 1;
+        const originX = w * 0.36;
+        const traceX = w * 0.64;
+        const r = cycle * (w * 0.42);
+        const alpha = Math.pow(1 - cycle, 1.8) * 0.7;
+
+        ctx.strokeStyle = `rgba(226, 223, 215, ${alpha})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(originX, horizonY, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const dist = Math.abs(traceX - originX);
+        const res = Math.max(0, 1 - Math.abs(r - dist) / 14);
+        ctx.fillStyle = `rgba(226, 223, 215, ${0.3 + res * 0.7})`;
+        ctx.beginPath();
+        ctx.arc(traceX, horizonY, 2 + res * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    },
+   {
+      id: "004", kanji: "肆", category: "BODY",
+      catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
+      pair: "風 ↔ 砂丘",
+      sticker: "AEOLIAN // SAND",
+      title: "SAND DUNE",
+      desc: "風と重力だけで立ち上がる無数の砂粒。干渉し合う風紋のうねりと崩落が、永遠に同じ形をとどめない砂丘の生成と消滅を刻む。",
+      descEn: "Countless grains sculpted solely by wind and gravity. Shifting aeolian ripples and avalanches trace the perpetual formation and dissolution of a dune.",
+      url: "https://tnakajox.github.io/sand-dune/",
+      tilt: -1.6,
+      render(ctx, w, h, t) {
+        const duneY = (x) => {
+          const nx = x / w;
+          const peak1 = Math.exp(-Math.pow((nx - 0.56) / 0.25, 2)) * (h * 0.28);
+          const peak2 = Math.exp(-Math.pow((nx - 0.30) / 0.20, 2)) * (h * 0.14);
+          return h * 0.86 - peak1 - peak2 + Math.sin(nx * 12 + t * 0.5) * 1.2;
+        };
+
+        // 1. 奥の砂丘シルエット
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 4) {
+          const nx = x / w;
+          const y = h * 0.86 - Math.exp(-Math.pow((nx - 0.30) / 0.22, 2)) * (h * 0.17);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(226, 223, 215, 0.08)";
+        ctx.fill();
+
+        // 2. 上空からサラサラと舞い降りる無数の砂粒
+        const count = 170;
+        for (let i = 0; i < count; i++) {
+          const seed1 = Math.sin(i * 12.9898) * 43758.5453;
+          const r1 = seed1 - Math.floor(seed1);
+          const seed2 = Math.sin(i * 78.233) * 43758.5453;
+          const r2 = seed2 - Math.floor(seed2);
+
+          // 中央〜やや右寄りにゆるやかに集まりながら落下
+          const spread = ((r1 + r2) * 0.5 - 0.5) * 0.88;
+          const baseX = w * (0.53 + spread);
+          const sway = Math.sin(t * (1.1 + r1) + i) * (5 + r2 * 7);
+          const x = baseX + sway;
+
+          const surface = duneY(x);
+          const speed = 0.22 + r2 * 0.34;
+          const prog = (t * speed + r1 * 10) % 1;
+          const y = 8 + prog * (surface - 8);
+
+          // 砂丘に着地する直前でふわっと溶けるフェード
+          const fade = prog < 0.12 ? prog / 0.12 : prog > 0.86 ? (1 - prog) / 0.14 : 1;
+          const alpha = (0.25 + r1 * 0.65) * fade;
+          const size = r2 > 0.78 ? 1.6 : 1.05;
+
+          ctx.fillStyle = (i % 29 === 0)
+            ? `rgba(200, 90, 77, ${alpha * 0.9})`
+            : `rgba(226, 223, 215, ${alpha})`;
+          ctx.fillRect(x, y, size, size);
+        }
+
+        // 3. 降り積もった手前の砂丘（グラデーション＋繊細な稜線）
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 3) {
+          ctx.lineTo(x, duneY(x));
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, h * 0.48, 0, h);
+        grad.addColorStop(0, "rgba(226, 223, 215, 0.24)");
+        grad.addColorStop(0.55, "rgba(226, 223, 215, 0.06)");
+        grad.addColorStop(1, "rgba(5, 5, 5, 0.95)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 3) {
+          const y = duneY(x);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = "rgba(226, 223, 215, 0.42)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    },
+    {
+      id: "005", kanji: "伍", category: "BODY",
+      catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
       pair: "無色 ↔ 色彩",
       sticker: "CHROMA",
       title: "STILLNESS IN COLOR",
       desc: "動く身体の軌跡だけに遅れて色彩が宿り、ピタッと立ち止まれば銀塩のモノクロームへと凍りつく光学実験。",
       descEn: "Color emerges only in the delayed wake of bodily motion, freezing back into silver-halide monochrome upon stillness.",
       url: "https://tnakajox.github.io/STILLNESS-IN-COLOR/",
-      tilt: -2.0,
+      tilt: 2.0,
       render(ctx, w, h, t) {
         const bx = w * 0.5 + Math.sin(t * 2.1) * (w * 0.22);
         const by = h * 0.5 + Math.cos(t * 1.4) * (h * 0.14);
@@ -1853,7 +2125,7 @@
       }
     },
     {
-      id: "004", kanji: "肆", category: "BODY",
+      id: "006", kanji: "陸", category: "BODY",
       catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
       pair: "音 ↔ 形",
       sticker: "WAVEFORM",
@@ -1861,7 +2133,7 @@
       desc: "目に見えない波動や音の振動に輪郭を与える。干渉し合う波紋が立ち上がり、空間に幾何学的な彫刻を編む。",
       descEn: "Giving tangible form to invisible acoustic vibrations. Interfering ripples rise to weave geometric sculptures in space.",
       url: "https://tnakajox.github.io/shapeofwaves/",
-      tilt: 1.6,
+      tilt: -1.6,
       render(ctx, w, h, t) {
         const rows = 9;
         for (let r = 0; r < rows; r++) {
@@ -1881,7 +2153,7 @@
       }
     },
     {
-      id: "005", kanji: "伍", category: "BODY",
+      id: "007", kanji: "漆", category: "BODY",
       catLabel: "壱・身体と知覚<br>BODY & PERCEPTION",
       pair: "見る ↔ 見られる",
       sticker: "GAZE",
@@ -1889,7 +2161,7 @@
       desc: "見ることは、見られることでもある。無数の視線が鑑賞者の存在を捕捉・追跡し、観測者と被写体の立場を反転させる。",
       descEn: "To look is also to be seen. A field of gazes locks onto and tracks your presence, inverting observer and observed.",
       url: "https://tnakajox.github.io/the-watched/",
-      tilt: -1.9,
+      tilt: 1.9,
       render(ctx, w, h, t) {
         const cx = w * 0.5, cy = h * 0.5;
         const rx = w * 0.32, ry = h * 0.17;
@@ -1914,7 +2186,7 @@
       }
     },
     {
-      id: "006", kanji: "陸", category: "SYSTEM",
+      id: "008", kanji: "捌", category: "SYSTEM",
       catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
       pair: "完成 ↔ 未完成",
       sticker: "CRITIQUE",
@@ -1922,7 +2194,7 @@
       desc: "批評と改稿を無限に繰り返すシステムに対し、最後に「完成」の停止ボタンを押すのはAIではなく人間である。",
       descEn: "Against a machine trapped in infinite self-critique and revision, only a human can press stop and declare completion.",
       url: "https://tnakajox.github.io/however/",
-      tilt: 2.2,
+      tilt: -2.1,
       render(ctx, w, h, t) {
         const layers = 6;
         for (let i = 0; i < layers; i++) {
@@ -1935,7 +2207,7 @@
       }
     },
     {
-      id: "007", kanji: "漆", category: "SYSTEM",
+      id: "009", kanji: "玖", category: "SYSTEM",
       catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
       pair: "空 ↔ 大地",
       sticker: "LIVE API",
@@ -1943,7 +2215,7 @@
       desc: "クラウドは空の上にはない。世界のデータセンターの物理座標と公開ステータスAPIをリアルタイム観測する。",
       descEn: "The cloud is not in the sky. Real-time observation of physical data center coordinates and live status APIs across the globe.",
       url: "https://tnakajox.github.io/where-is-the-cloud/",
-      tilt: -1.7,
+      tilt: 1.7,
       render(ctx, w, h, t) {
         const cx = w * 0.5, cy = h * 0.5, r = Math.min(w, h) * 0.35;
         ctx.strokeStyle = "rgba(226,223,215,0.28)";
@@ -1964,7 +2236,7 @@
       }
     },
     {
-      id: "008", kanji: "捌", category: "SYSTEM",
+      id: "010", kanji: "拾", category: "SYSTEM",
       catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
       pair: "遠い ↔ 頭上",
       sticker: "ORBIT // SGP4",
@@ -1972,7 +2244,7 @@
       desc: "公開軌道要素（TLE）から頭上を通過する不可視の人工衛星群をブラウザ内で推算し、現在地との接続線を可視化する。",
       descEn: "Browser-based SGP4 orbital propagation tracking invisible satellites passing overhead from live TLE datasets.",
       url: "https://tnakajox.github.io/above-us/",
-      tilt: 1.8,
+      tilt: -1.8,
       render(ctx, w, h, t) {
         const cx = w * 0.5, cy = h * 0.5, r = Math.min(w, h) * 0.38;
         ctx.strokeStyle = "rgba(226,223,215,0.22)";
@@ -1993,15 +2265,15 @@
       }
     },
     {
-      id: "009", kanji: "玖", category: "SYSTEM",
+      id: "011", kanji: "拾壱", category: "SYSTEM",
       catLabel: "弐・計算と構造<br>SYSTEM & STRUCTURE",
       pair: "遠回り ↔ 近道",
       sticker: "ANNEALING",
       title: "DETOUR TO SHORTCUT",
       desc: "遠回りは近道を探せるのか？焼きなまし法が局所解を抜け出し最適経路を見つける過程を計器化する。",
       descEn: "Can a detour find a shortcut? Instrumenting simulated annealing as it escapes local minima to solve optimal routes.",
-      url: "https://tnakajox.github.io/santas-route/",
-      tilt: -2.0,
+      url: "https://tnakajox.github.io/DETOURTOTHE-SHORTEST/",
+      tilt: 2.0,
       render(ctx, w, h, t) {
         const pts = [[0.2,0.25],[0.45,0.18],[0.78,0.28],[0.82,0.68],[0.55,0.82],[0.24,0.72],[0.5,0.48]];
         const swap = Math.sin(t * 1.8) > 0;
@@ -2187,8 +2459,9 @@
 
   buildArchiveDeck("ALL");
 
-  // =========================================================
-  // 6. デジタルモザイク顔（#mosaic基準で結像＋一定時間滞在＋視線追従）
+    // =========================================================
+  // 6. VIKI Studio 風・立体デプス粒子ポートレート結像
+  //    （スクロールで粒子が収束 → 結像後は3Dデプス彫刻＆呼吸＋筆反発）
   // =========================================================
   const canvas = document.getElementById("mosaic-canvas");
   const ctx = canvas.getContext("2d");
@@ -2196,81 +2469,159 @@
   let H = window.innerHeight;
   fitCanvasDPR(canvas, ctx, W, H);
 
+  // VIKI Studio 風の高精細点群（110×110グリッドから有効ピクセルを抽出）
+  const fbW = 110;
+  const fbH = 110;
   const faceBuffer = document.createElement("canvas");
-  const fbW = 48;
-  const fbH = 60;
   faceBuffer.width = fbW;
   faceBuffer.height = fbH;
   const fCtx = faceBuffer.getContext("2d");
 
-  function buildFaceLuminanceMap() {
+  let mosaicTiles = [];
+  let isPhotoPortrait = false;
+
+  function buildFallbackTiles() {
     fCtx.fillStyle = "#000000";
     fCtx.fillRect(0, 0, fbW, fbH);
-
-    const headGrad = fCtx.createRadialGradient(fbW * 0.44, fbH * 0.42, 2, fbW * 0.5, fbH * 0.48, fbW * 0.44);
+    const headGrad = fCtx.createRadialGradient(
+      fbW * 0.46, fbH * 0.44, 4,
+      fbW * 0.5, fbH * 0.48, fbW * 0.42
+    );
     headGrad.addColorStop(0, "#ffffff");
-    headGrad.addColorStop(0.55, "#8c8c8c");
-    headGrad.addColorStop(0.85, "#262626");
+    headGrad.addColorStop(0.55, "#8a8a8a");
     headGrad.addColorStop(1, "#000000");
-
     fCtx.fillStyle = headGrad;
     fCtx.beginPath();
     fCtx.ellipse(fbW * 0.5, fbH * 0.48, fbW * 0.34, fbH * 0.42, 0, 0, Math.PI * 2);
     fCtx.fill();
 
-    fCtx.fillStyle = "rgba(255,255,255,0.45)";
-    fCtx.beginPath();
-    fCtx.ellipse(fbW * 0.46, fbH * 0.28, fbW * 0.18, fbH * 0.08, -0.1, 0, Math.PI * 2);
-    fCtx.fill();
+    const data = fCtx.getImageData(0, 0, fbW, fbH).data;
+    const tiles = [];
+    for (let y = 0; y < fbH; y++) {
+      for (let x = 0; x < fbW; x++) {
+        const idx = (y * fbW + x) * 4;
+        const luma = data[idx] / 255;
+        if (luma < 0.08) continue;
 
-    fCtx.fillStyle = "#050505";
-    fCtx.beginPath();
-    fCtx.ellipse(fbW * 0.36, fbH * 0.42, fbW * 0.075, fbH * 0.042, 0.08, 0, Math.PI * 2);
-    fCtx.ellipse(fbW * 0.64, fbH * 0.42, fbW * 0.075, fbH * 0.042, -0.08, 0, Math.PI * 2);
-    fCtx.fill();
+        const nx = (x - fbW * 0.5) / (fbW * 0.5);
+        const ny = (y - fbH * 0.5) / (fbH * 0.5);
+        const radial = Math.max(0, 1 - Math.hypot(nx, ny * 0.85));
+        const depth = Math.pow(luma, 1.15) * 0.7 + radial * 0.3;
 
-    fCtx.fillStyle = "rgba(255,255,255,0.7)";
-    fCtx.fillRect(Math.round(fbW * 0.48), Math.round(fbH * 0.42), 2, Math.round(fbH * 0.15));
-    fCtx.fillStyle = "#0a0a0a";
-    fCtx.fillRect(Math.round(fbW * 0.44), Math.round(fbH * 0.58), Math.round(fbW * 0.12), 2);
-
-    fCtx.fillStyle = "#121212";
-    fCtx.beginPath();
-    fCtx.ellipse(fbW * 0.5, fbH * 0.68, fbW * 0.13, fbH * 0.025, 0, 0, Math.PI * 2);
-    fCtx.fill();
-    fCtx.fillStyle = "rgba(255,255,255,0.35)";
-    fCtx.fillRect(Math.round(fbW * 0.43), Math.round(fbH * 0.71), Math.round(fbW * 0.14), 1);
-
-    fCtx.fillStyle = "#1e1e1e";
-    fCtx.fillRect(Math.round(fbW * 0.38), Math.round(fbH * 0.86), Math.round(fbW * 0.24), Math.round(fbH * 0.14));
-
-    return fCtx.getImageData(0, 0, fbW, fbH).data;
+        tiles.push({
+          gx: x - fbW * 0.5,
+          gy: y - fbH * 0.5,
+          tone: luma,
+          depth,
+          sizeFactor: 0.42 + luma * 0.48,
+          scatterX: (Math.random() - 0.5) * 1600,
+          scatterY: (Math.random() - 0.5) * 1200,
+          scatterZ: 0.35 + Math.random() * 2.4,
+          seed: Math.random() * Math.PI * 2,
+          freq: 0.7 + Math.random() * 0.9
+        });
+      }
+    }
+    mosaicTiles = tiles;
   }
 
-  const facePixels = buildFaceLuminanceMap();
-  const mosaicTiles = [];
+  function buildTilesFromPortrait(img) {
+    fCtx.clearRect(0, 0, fbW, fbH);
+    const minSide = Math.min(img.width, img.height);
+    const sx = (img.width - minSide) * 0.5;
+    const sy = (img.height - minSide) * 0.5;
+    fCtx.drawImage(img, sx, sy, minSide, minSide, 0, 0, fbW, fbH);
 
-  for (let y = 0; y < fbH; y++) {
+    const imgData = fCtx.getImageData(0, 0, fbW, fbH).data;
+    const total = fbW * fbH;
+    const lumaMap = new Float32Array(total);
+    const isBg = new Uint8Array(total);
+
+    for (let i = 0; i < total; i++) {
+      const idx = i * 4;
+      lumaMap[i] = (0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2]) / 255;
+    }
+
+    // 外周からつながっている明るい白壁（luma > 0.78）だけを背景として除外
+    const queue = [];
     for (let x = 0; x < fbW; x++) {
-      const idx = (y * fbW + x) * 4;
-      const luma = facePixels[idx] / 255;
-      if (luma < 0.06) continue;
+      if (lumaMap[x] > 0.78) { isBg[x] = 1; queue.push(x); }
+      const bot = (fbH - 1) * fbW + x;
+      if (lumaMap[bot] > 0.78) { isBg[bot] = 1; queue.push(bot); }
+    }
+    for (let y = 0; y < fbH; y++) {
+      const left = y * fbW;
+      if (lumaMap[left] > 0.78 && !isBg[left]) { isBg[left] = 1; queue.push(left); }
+      const right = y * fbW + (fbW - 1);
+      if (lumaMap[right] > 0.78 && !isBg[right]) { isBg[right] = 1; queue.push(right); }
+    }
 
-      const distCenter = Math.hypot((x - fbW * 0.5) / fbW, (y - fbH * 0.5) / fbH);
-      const sizeFactor = distCenter > 0.28 && Math.random() > 0.45 ? 1.55 : 0.92;
+    let head = 0;
+    while (head < queue.length) {
+      const curr = queue[head++];
+      const cx = curr % fbW;
+      const cy = (curr - cx) / fbW;
+      const neighbors = [
+        cy > 0 ? curr - fbW : -1,
+        cy < fbH - 1 ? curr + fbW : -1,
+        cx > 0 ? curr - 1 : -1,
+        cx < fbW - 1 ? curr + 1 : -1
+      ];
+      for (let n = 0; n < 4; n++) {
+        const ni = neighbors[n];
+        if (ni >= 0 && !isBg[ni] && lumaMap[ni] > 0.78) {
+          isBg[ni] = 1;
+          queue.push(ni);
+        }
+      }
+    }
 
-      mosaicTiles.push({
-        gx: x - fbW * 0.5,
-        gy: y - fbH * 0.5,
-        luma,
-        sizeFactor,
-        scatterX: (Math.random() - 0.5) * 1400,
-        scatterY: (Math.random() - 0.5) * 1100,
-        scatterZ: 0.2 + Math.random() * 2.2,
-        seed: Math.random() * Math.PI * 2
-      });
+    const tiles = [];
+    for (let y = 0; y < fbH; y++) {
+      for (let x = 0; x < fbW; x++) {
+        const pIdx = y * fbW + x;
+        if (isBg[pIdx]) continue;
+
+        const luma = lumaMap[pIdx];
+        // 暗すぎる影も微細な粒子として残し、濃淡のグラデーションを滑らかにする
+        if (luma < 0.04) continue;
+
+        const contrasted = Math.min(1, Math.max(0.06, (luma - 0.02) * 1.18));
+
+        // 顔の立体デプス（明るさ＋顔中心からの丸みで3DのZ軸を形成）
+        const nx = (x - fbW * 0.5) / (fbW * 0.42);
+        const ny = (y - fbH * 0.48) / (fbH * 0.48);
+        const dome = Math.max(0, 1 - Math.hypot(nx, ny));
+        const depth = Math.pow(contrasted, 1.1) * 0.68 + dome * 0.32;
+
+        // 明るい部分ほど粒子が少し大きく、暗部は極小の砂粒になる
+        const sizeFactor = 0.34 + Math.pow(contrasted, 0.85) * 0.56;
+
+        tiles.push({
+          gx: x - fbW * 0.5,
+          gy: y - fbH * 0.5,
+          tone: contrasted,
+          depth,
+          sizeFactor,
+          scatterX: (Math.random() - 0.5) * 1650,
+          scatterY: (Math.random() - 0.5) * 1250,
+          scatterZ: 0.3 + Math.random() * 2.5,
+          seed: Math.random() * Math.PI * 2,
+          freq: 0.7 + Math.random() * 0.9
+        });
+      }
+    }
+
+    if (tiles.length > 200) {
+      mosaicTiles = tiles;
+      isPhotoPortrait = true;
     }
   }
+
+  buildFallbackTiles();
+  const portraitImg = new Image();
+  portraitImg.onload = () => buildTilesFromPortrait(portraitImg);
+  portraitImg.src = PORTRAIT_SRC;
 
   let faceWasLocked = false;
   let lastScroll = 0;
@@ -2304,93 +2655,117 @@
       ? `SILENCE // 0%`
       : pct < 100
         ? `RECONSTRUCTING // ${pct}%`
-        : `LOCKED // 100%`;
+        : `PARTICLES LOCKED // 100%`;
   }, { passive: true });
 
   let t = 0;
   function renderMosaic() {
     if (!document.hidden && mosaicProgress().fadeOut > 0.01) {
-      t += 0.015;
+      t += 0.016;
       ctx.clearRect(0, 0, W, H);
 
-      smoothMx += (mx - smoothMx) * 0.08;
-      smoothMy += (my - smoothMy) * 0.08;
+      smoothMx += (mx - smoothMx) * 0.1;
+      smoothMy += (my - smoothMy) * 0.1;
 
       const { raw, fadeOut } = mosaicProgress();
       const assemble = 1 - Math.pow(1 - raw, 3);
 
       if (fadeOut > 0.01) {
-        const baseCenterX = W > 860 ? W * 0.66 : W * 0.5;
+        const baseCenterX = W > 860 ? W * 0.67 : W * 0.5;
         const baseCenterY = H * (W > 860 ? 0.5 : 0.28);
-        const cellUnit = Math.min(W, H) * 0.0112;
 
-        const normX = (smoothMx / W - 0.5) * 2;
-        const normY = (smoothMy / H - 0.5) * 2;
-        const followX = normX * 58 * assemble;
-        const followY = normY * 42 * assemble;
+        // 110×110グリッドに合わせてコンパクトかつ高密度なスケールに設定
+        const cellUnit = Math.min(W, H) * 0.0044;
 
-        const targetCenterX = baseCenterX + followX;
-        const targetCenterY = baseCenterY + followY;
-
-        if (assemble > 0.2) {
-          const frameW = fbW * cellUnit * 0.85;
-          const frameH = fbH * cellUnit * 0.92;
-          ctx.strokeStyle = `rgba(226, 223, 215, ${assemble * 0.14 * fadeOut})`;
-          ctx.lineWidth = 1;
-          ctx.strokeRect(
-            targetCenterX - frameW * 0.5,
-            targetCenterY - frameH * 0.5,
-            frameW,
-            frameH
-          );
-        }
+        // VIKI Studio 風の3D首振りパララックス（マウスの位置でZ軸の奥行き差が傾く）
+        const normX = hasMoved ? (smoothMx / W - 0.5) * 2 : Math.sin(t * 0.35) * 0.22;
+        const normY = hasMoved ? (smoothMy / H - 0.5) * 2 : Math.cos(t * 0.28) * 0.16;
 
         const glitchRow = glitchIntensity > 0.08 ? Math.floor((Math.random() - 0.5) * fbH) : 999;
-        const glitchShiftX = glitchIntensity > 0.08 ? (Math.random() - 0.5) * 44 * glitchIntensity : 0;
+        const glitchShiftX = glitchIntensity > 0.08 ? (Math.random() - 0.5) * 48 * glitchIntensity : 0;
+
+        // 毛筆カーソルによる粒子分散半径
+        const repelRadius = Math.max(85, Math.min(W, H) * 0.12);
+        const TWO_PI = Math.PI * 2;
 
         for (let i = 0; i < mosaicTiles.length; i++) {
           const tile = mosaicTiles[i];
-          const rowOffset = Math.abs(tile.gy - glitchRow) < 2.6 ? glitchShiftX : 0;
+          const rowOffset = Math.abs(tile.gy - glitchRow) < 3.2 ? glitchShiftX : 0;
 
-          const depthFactor = 0.75 + tile.luma * 0.55;
-          const tx = baseCenterX + followX * depthFactor + tile.gx * cellUnit + rowOffset;
-          const ty = baseCenterY + followY * depthFactor + tile.gy * cellUnit;
+          // Z軸デプスに応じた3D視差シフト（鼻や頬が手前にせり出し、奥が沈む）
+          const parallaxX = normX * (16 + tile.depth * 26) * assemble;
+          const parallaxY = normY * (12 + tile.depth * 20) * assemble;
 
-          const driftX = Math.sin(t + tile.seed) * 16 * (1 - assemble);
-          const driftY = Math.cos(t * 0.9 + tile.seed) * 16 * (1 - assemble);
+          // 結像後（assemble=1）も VIKI Studio のように粒子ひとつひとつが微細に呼吸・浮遊する
+          const breatheAmp = 0.65 + (1 - tile.depth) * 1.15;
+          const breatheX = Math.sin(t * tile.freq + tile.seed) * breatheAmp * assemble;
+          const breatheY = Math.cos(t * tile.freq * 0.88 + tile.seed) * breatheAmp * assemble;
+
+          const baseTx = baseCenterX + parallaxX + tile.gx * cellUnit + breatheX + rowOffset;
+          const baseTy = baseCenterY + parallaxY + tile.gy * cellUnit + breatheY;
+
+          // カーソルが近づいた粒子を空間へフワッと散らす
+          let repelX = 0;
+          let repelY = 0;
+          let repelScale = 1.0;
+
+          if (hasMoved && assemble > 0.35) {
+            const dx = baseTx - smoothMx;
+            const dy = baseTy - smoothMy;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < repelRadius && dist > 0.01) {
+              const force = Math.pow(1 - dist / repelRadius, 1.7) * assemble;
+              const angle = Math.atan2(dy, dx) + Math.sin(t * 2.2 + tile.seed) * 0.45;
+              const push = force * 58 * (0.5 + (tile.seed % 1));
+              repelX = Math.cos(angle) * push;
+              repelY = Math.sin(angle) * push;
+              repelScale = 1.0 + force * 0.45; // 散らばった粒子が光の粒として少し大きく輝く
+            }
+          }
+
+          const tx = baseTx + repelX;
+          const ty = baseTy + repelY;
+
+          // スクロール前の空間浮遊ノイズ
+          const driftX = Math.sin(t * 0.8 + tile.seed) * 24 * (1 - assemble);
+          const driftY = Math.cos(t * 0.72 + tile.seed) * 24 * (1 - assemble);
 
           const cx = (tx + tile.scatterX + driftX) * (1 - assemble) + tx * assemble;
           const cy = (ty + tile.scatterY + driftY) * (1 - assemble) + ty * assemble;
 
-          const scale = tile.scatterZ * (1 - assemble) + 1.0 * assemble;
-          const w = cellUnit * tile.sizeFactor * scale;
-          const h = cellUnit * tile.sizeFactor * scale;
+          const scale = tile.scatterZ * (1 - assemble) + repelScale * assemble;
+          const radius = Math.max(0.55, cellUnit * tile.sizeFactor * scale * 0.56);
 
-          const alpha = (0.09 * (1 - assemble) + tile.luma * 0.86 * assemble) * fadeOut;
-          const gray = Math.round(58 + tile.luma * 195);
+          // 和紙の生成り白〜淡い銀白の階調
+          const rCol = Math.round(95 + tile.tone * 145);
+          const gCol = Math.round(93 + tile.tone * 142);
+          const bCol = Math.round(88 + tile.tone * 134);
 
-          ctx.fillStyle = `rgba(${gray}, ${gray}, ${gray - 4}, ${alpha})`;
-          ctx.fillRect(cx - w * 0.5, cy - h * 0.5, w - 0.8, h - 0.8);
-        }
+          const twinkle = 0.88 + 0.12 * Math.sin(t * 2.4 + tile.seed);
+          const presence = (0.35 + tile.tone * 0.65) * twinkle;
+          const alpha = (0.14 * (1 - assemble) + presence * 0.94 * assemble) * fadeOut;
 
-        if (assemble > 0.45) {
-          const eyeAlpha = ((assemble - 0.45) / 0.55) * fadeOut;
-          const lookX = Math.max(-1, Math.min(1, (smoothMx - targetCenterX) / (W * 0.35))) * cellUnit * 1.6;
-          const lookY = Math.max(-1, Math.min(1, (smoothMy - targetCenterY) / (H * 0.35))) * cellUnit * 1.1;
+          // 粒子本体（円形光点）
+          ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, TWO_PI);
+          ctx.fill();
 
-          const leftEyeX = targetCenterX - fbW * 0.14 * cellUnit + lookX;
-          const rightEyeX = targetCenterX + fbW * 0.14 * cellUnit + lookX;
-          const eyesY = targetCenterY - fbH * 0.08 * cellUnit + lookY;
-
-          ctx.fillStyle = `rgba(255, 255, 255, ${eyeAlpha * 0.92})`;
-          ctx.fillRect(leftEyeX - cellUnit * 0.6, eyesY - cellUnit * 0.6, cellUnit * 1.3, cellUnit * 1.3);
-          ctx.fillRect(rightEyeX - cellUnit * 0.6, eyesY - cellUnit * 0.6, cellUnit * 1.3, cellUnit * 1.3);
+          // ハイライト部（鼻筋・瞳・光沢）には極小の白いコアを重ねて発光感を演出
+          if (tile.tone > 0.68 && assemble > 0.4) {
+            ctx.fillStyle = `rgba(255, 253, 248, ${alpha * 0.65})`;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius * 0.45, 0, TWO_PI);
+            ctx.fill();
+          }
         }
       }
     }
     requestAnimationFrame(renderMosaic);
   }
   renderMosaic();
+
 
   window.addEventListener("resize", () => {
     W = gW = bW = window.innerWidth;
@@ -2400,6 +2775,17 @@
     fitCanvasDPR(brushCanvas, bCtx, bW, bH);
     resizeHeroWork();
     selectCard(activeIdx, false);
+  });
+
+  // スパム対策：人間がクリックした時だけメールアドレスを結合してメーラー起動
+  document.querySelectorAll(".js-contact-trigger").forEach((btn) => {
+    const addr = `${btn.dataset.u}@${btn.dataset.d}`;
+    const label = btn.querySelector(".js-mail-label");
+    if (label) label.textContent = addr;
+
+    btn.addEventListener("click", () => {
+      window.location.href = `mailto:${addr}`;
+    });
   });
 })();
 </script>
