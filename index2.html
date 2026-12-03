@@ -1539,7 +1539,7 @@
 
 <script>
 (() => {
-  const PORTRAIT_SRC = "portrait.jpg";
+  const PORTRAIT_SRC = "portrait.png";
 
   function fitCanvasDPR(canvas, ctx, cssW, cssH) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2525,116 +2525,29 @@
     fCtx.drawImage(img, sx, sy, minSide, minSide, 0, 0, fbW, fbH);
 
     const imgData = fCtx.getImageData(0, 0, fbW, fbH).data;
-    const total = fbW * fbH;
-    const lumaMap = new Float32Array(total);
-    const satMap = new Float32Array(total);
-    const isBg = new Uint8Array(total);
-
-    for (let i = 0; i < total; i++) {
-      const idx = i * 4;
-      const r = imgData[idx];
-      const g = imgData[idx + 1];
-      const b = imgData[idx + 2];
-      lumaMap[i] = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-      const maxC = Math.max(r, g, b);
-      const minC = Math.min(r, g, b);
-      satMap[i] = maxC === 0 ? 0 : (maxC - minC) / maxC;
-    }
-
-    // 顔の中心領域（頬のハイライトが白壁判定に食われないように保護するガード）
-    const isProtectedFaceArea = (i) => {
-      const x = i % fbW;
-      const y = (i - x) / fbW;
-      const nx = (x - fbW * 0.5) / (fbW * 0.28);
-      const ny = (y - fbH * 0.48) / (fbH * 0.34);
-      return Math.hypot(nx, ny) < 1.0;
-    };
-
-    // 1. 外周からつながっている「真っ白な壁背景（luma > 0.90）」のみを除外
-    const isWhiteBgPixel = (i) => !isProtectedFaceArea(i) && lumaMap[i] > 0.90 && satMap[i] < 0.15;
-    const queue = [];
-
-    for (let x = 0; x < fbW; x++) {
-      if (isWhiteBgPixel(x)) { isBg[x] = 1; queue.push(x); }
-      const bot = (fbH - 1) * fbW + x;
-      if (isWhiteBgPixel(bot)) { isBg[bot] = 1; queue.push(bot); }
-    }
-    for (let y = 0; y < fbH; y++) {
-      const left = y * fbW;
-      if (isWhiteBgPixel(left) && !isBg[left]) { isBg[left] = 1; queue.push(left); }
-      const right = y * fbW + (fbW - 1);
-      if (isWhiteBgPixel(right) && !isBg[right]) { isBg[right] = 1; queue.push(right); }
-    }
-
-    let head = 0;
-    while (head < queue.length) {
-      const curr = queue[head++];
-      const cx = curr % fbW;
-      const cy = (curr - cx) / fbW;
-      const neighbors = [
-        cy > 0 ? curr - fbW : -1,
-        cy < fbH - 1 ? curr + fbW : -1,
-        cx > 0 ? curr - 1 : -1,
-        cx < fbW - 1 ? curr + 1 : -1
-      ];
-      for (let n = 0; n < 4; n++) {
-        const ni = neighbors[n];
-        if (ni >= 0 && !isBg[ni] && isWhiteBgPixel(ni)) {
-          isBg[ni] = 1;
-          queue.push(ni);
-        }
-      }
-    }
-
-    // 2. 頬の下や輪郭の外に浮いている小さな孤立ドット（切り取り残骸）を除去
-    const visited = new Uint8Array(total);
-    for (let i = 0; i < total; i++) {
-      if (isBg[i] || visited[i] || lumaMap[i] < 0.08) continue;
-      const comp = [i];
-      visited[i] = 1;
-      let cHead = 0;
-      while (cHead < comp.length) {
-        const curr = comp[cHead++];
-        const cx = curr % fbW;
-        const cy = (curr - cx) / fbW;
-        for (let dy = -1; dy <= 1; dy++) {
-          for (let dx = -1; dx <= 1; dx++) {
-            if (dx === 0 && dy === 0) continue;
-            const nx = cx + dx;
-            const ny = cy + dy;
-            if (nx < 0 || nx >= fbW || ny < 0 || ny >= fbH) continue;
-            const ni = ny * fbW + nx;
-            if (!isBg[ni] && !visited[ni] && lumaMap[ni] >= 0.08) {
-              visited[ni] = 1;
-              comp.push(ni);
-            }
-          }
-        }
-      }
-      if (comp.length < 40) {
-        for (let k = 0; k < comp.length; k++) {
-          isBg[comp[k]] = 1;
-        }
-      }
-    }
-
     const tiles = [];
+
     for (let y = 0; y < fbH; y++) {
       for (let x = 0; x < fbW; x++) {
-        const pIdx = y * fbW + x;
-        if (isBg[pIdx]) continue;
+        const idx = (y * fbW + x) * 4;
+        const a = imgData[idx + 3];
 
-        const luma = lumaMap[pIdx];
-        if (luma < 0.08) continue;
+        // 半透明の切り抜きフチ（alpha < 140）もスパッと落として輪郭をシャープに保つ
+        if (a < 140) continue;
 
-        const contrasted = Math.min(1, Math.max(0.06, (luma - 0.03) * 1.15));
-        const depth = Math.pow(contrasted, 1.1);
+        const r = imgData[idx];
+        const g = imgData[idx + 1];
+        const b = imgData[idx + 2];
+        const luma = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+        // 透過済みなので黒髪や暗い服（lumaが低い部分）も消さずに濃墨タイルとして残す
+        const contrasted = Math.min(1, Math.max(0.08, (luma - 0.02) * 1.15));
 
         tiles.push({
           gx: x - fbW * 0.5,
           gy: y - fbH * 0.5,
           tone: contrasted,
-          depth,
+          depth: Math.pow(contrasted, 1.1),
           sizeFactor: 0.84,
           scatterX: (Math.random() - 0.5) * 1450,
           scatterY: (Math.random() - 0.5) * 1150,
@@ -2648,7 +2561,7 @@
       }
     }
 
-    if (tiles.length > 150) {
+    if (tiles.length > 100) {
       mosaicTiles = tiles;
     }
   }
