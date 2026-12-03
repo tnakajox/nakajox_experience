@@ -1172,12 +1172,30 @@
     header { padding: 12px 5vw; }
     .brand-lockup span:last-child { display: none; }
 
-    .raw-caption {
-      top: 52vh;
-      max-width: none;
+    /* スマホでも上部メタ情報（横浜 // 観測と実験の記録 と MONOGRAPH // 11 WORKS）を折り返さず両端揃えにする */
+    .hero-meta-top {
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      gap: 8px;
     }
+    .hero-meta-top span:first-child {
+      white-space: nowrap;
+    }
+    .hero-meta-top span:last-child {
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .raw-caption {
+      top: 48vh;
+      max-width: none;
+      padding: 22px 22px;
+    }
+    /* スマホでも英語テキストを表示する */
     .raw-caption p.en-note {
-      display: none;
+      display: block;
+      font-size: 11px;
+      line-height: 1.6;
     }
     .featured-wrap,
     .colophon-grid {
