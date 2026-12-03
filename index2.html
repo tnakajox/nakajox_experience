@@ -2541,8 +2541,17 @@
       satMap[i] = maxC === 0 ? 0 : (maxC - minC) / maxC;
     }
 
-    // 1. 外周からつながっている白壁背景をフラッドフィルで一括除外
-    const isWhiteBgPixel = (i) => lumaMap[i] > 0.72 && satMap[i] < 0.20;
+    // 顔の中心領域（頬のハイライトが白壁判定に食われないように保護するガード）
+    const isProtectedFaceArea = (i) => {
+      const x = i % fbW;
+      const y = (i - x) / fbW;
+      const nx = (x - fbW * 0.5) / (fbW * 0.28);
+      const ny = (y - fbH * 0.48) / (fbH * 0.34);
+      return Math.hypot(nx, ny) < 1.0;
+    };
+
+    // 1. 外周からつながっている「真っ白な壁背景（luma > 0.90）」のみを除外
+    const isWhiteBgPixel = (i) => !isProtectedFaceArea(i) && lumaMap[i] > 0.90 && satMap[i] < 0.15;
     const queue = [];
 
     for (let x = 0; x < fbW; x++) {
@@ -2577,7 +2586,7 @@
       }
     }
 
-    // 2. 頬の下などに残る小さな孤立ドット（切り取り残骸）を連結成分サイズで除去
+    // 2. 頬の下や輪郭の外に浮いている小さな孤立ドット（切り取り残骸）を除去
     const visited = new Uint8Array(total);
     for (let i = 0; i < total; i++) {
       if (isBg[i] || visited[i] || lumaMap[i] < 0.08) continue;
@@ -2588,7 +2597,6 @@
         const curr = comp[cHead++];
         const cx = curr % fbW;
         const cy = (curr - cx) / fbW;
-        // 8近傍で連結判定
         for (let dy = -1; dy <= 1; dy++) {
           for (let dx = -1; dx <= 1; dx++) {
             if (dx === 0 && dy === 0) continue;
@@ -2603,8 +2611,7 @@
           }
         }
       }
-      // 人物本体以外の小さなゴミ塊（35ピクセル未満）を背景扱いにする
-      if (comp.length < 35) {
+      if (comp.length < 40) {
         for (let k = 0; k < comp.length; k++) {
           isBg[comp[k]] = 1;
         }
